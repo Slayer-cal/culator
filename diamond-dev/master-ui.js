@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const D=window.SlayerMasterData,S=window.SlayerMasterSkills,root=document.getElementById('masterExplorer'),launch=document.getElementById('masterLaunch');if(!root||!launch)return;
+const D=window.SlayerMasterData,root=document.getElementById('masterExplorer'),launch=document.getElementById('masterLaunch');if(!root||!launch)return;
 const $=id=>document.getElementById(id),esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=v=>typeof v==='number'?(Math.abs(v)>=1e6?compact(v):v.toLocaleString('ko-KR',{maximumFractionDigits:4})):v??'—',n=v=>Number(v)||0;
 function compact(v){if(!Number.isFinite(v))return '—';if(Math.abs(v)<1e3)return v.toLocaleString('ko-KR',{maximumFractionDigits:2});let e=Math.floor(Math.log10(Math.abs(v))/3),k=e-1,s='';while(k>0){k--;s=String.fromCharCode(65+k%26)+s;k=Math.floor(k/26)}return (v/10**(e*3)).toLocaleString('en-US',{maximumFractionDigits:2})+(e===1?'K':s)}
 const main=$('calculatorMain'),labels=[];let stage=1500,off=1500,sec=30;
@@ -35,6 +35,6 @@ function renderUnified(){
  $('mxseparate').onchange=()=>{separateOff=$('mxseparate').checked;$('mxoffwrap').hidden=!separateOff;if(!separateOff){off=stage;$('mxoff').value=stage}farming()};
  root.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{period=b.dataset.period;root.querySelectorAll('[data-period]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));farming()});update()
 }
-launch.onclick=()=>{main.classList.add('master-mode');root.hidden=false;launch.setAttribute('aria-pressed','true');['journeyLaunch','diamondCategory'].forEach(id=>$(id).setAttribute('aria-pressed','false'));renderUnified()};
-['journeyLaunch','diamondCategory'].forEach(id=>$(id).addEventListener('click',()=>{main.classList.remove('master-mode');root.hidden=true;launch.setAttribute('aria-pressed','false')},true));
+launch.onclick=()=>{main.classList.add('master-mode');root.hidden=false;launch.setAttribute('aria-pressed','true');['diamondCategory'].forEach(id=>$(id).setAttribute('aria-pressed','false'));renderUnified()};
+['diamondCategory'].forEach(id=>$(id).addEventListener('click',()=>{main.classList.remove('master-mode');root.hidden=true;launch.setAttribute('aria-pressed','false')},true));
 })();
