@@ -2315,7 +2315,7 @@ hub.addEventListener('click',e=>{let b=e.target.closest('[data-gh]');if(b){openP
 function startLobbyIntro(){
  if(main.dataset.section!=='lobby')return;
  const finish=()=>{main.dataset.introStep='6';main.dataset.cinematic='done';main.classList.remove('lobby-intro');document.dispatchEvent(new Event('slayer-lobby-ready'))};
- let seen=false;try{const key='slayerLobbyIntroSeen:'+location.pathname.replace(/index\.html$/,'');seen=localStorage.getItem(key)==='1';localStorage.setItem(key,'1')}catch(e){}const reload=performance.getEntriesByType('navigation')[0]?.type==='reload'||performance.navigation?.type===1;if(seen||reload||motionOff()){finish();return}
+ const reload=performance.getEntriesByType('navigation')[0]?.type==='reload'||performance.navigation?.type===1;if(reload||motionOff()){finish();return}
  main.classList.add('lobby-intro');main.dataset.introStep='0';main.dataset.cinematic='intro';
  let greeting=main.querySelector('.chooser-heading');
  function valid(){return main.dataset.section==='lobby'&&main.classList.contains('lobby-intro')}
