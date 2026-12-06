@@ -83,8 +83,12 @@ body{font-family:"Pretendard","SUIT","Apple SD Gothic Neo","Noto Sans KR","Malgu
 .sg-overdrive .sg-halo,.sg-complete .sg-halo{width:37px;height:37px}
 #resultDialog .sg-complete .sg-track{animation:rush-complete 1.25s ease-in-out infinite alternate}
 #resultDialog .sg-complete .sg-fill{background:linear-gradient(90deg,#24ad53,#7bff8c,#e7ffc7)}
-#resultDialog .sg-message{text-align:center;color:#adf9bd;font-weight:700;font-size:14px;line-height:1.5;margin-top:4px}
-#resultDialog .sg-complete .sg-message{font-size:17px;color:#dbffc2}
+#resultDialog .sg-message{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;box-sizing:border-box;text-align:center;color:#c5ffd0;font-weight:800;font-size:clamp(19px,3.5vw,23px);line-height:1.4;letter-spacing:-.035em;margin:10px auto 14px;padding:8px 0;text-shadow:0 0 12px #58ff8040}
+#resultDialog .sg-message::before,#resultDialog .sg-message::after{content:"";flex:1 1 22px;max-width:42px;height:1px;background:linear-gradient(90deg,transparent,#89efaf88)}
+#resultDialog .sg-message::after{transform:rotate(180deg)}
+#resultDialog .sg-overdrive .sg-message{color:#dcffcb;text-shadow:0 0 15px #84ff7770}
+#resultDialog .sg-complete .sg-message{font-size:clamp(21px,4vw,26px);color:#dbffc2}
+@media(max-width:600px){#resultDialog .sg-message{font-size:19px;gap:7px;margin:8px auto 11px;padding:6px 0}#resultDialog .sg-message::before,#resultDialog .sg-message::after{max-width:24px}#resultDialog .sg-complete .sg-message{font-size:21px}}
 @keyframes rush-flow{to{transform:translateX(100%)}}
 @keyframes rush-fast{0%,12%{transform:translateX(-100%);opacity:0}25%{opacity:1}85%,100%{transform:translateX(100%);opacity:0}}
 @keyframes rush-trail{0%{left:-30%;opacity:0}18%{opacity:.85}80%{opacity:.95}100%{left:100%;opacity:0}}
