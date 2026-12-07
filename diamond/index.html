@@ -3261,4 +3261,33 @@ root.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();fini
 #famManualDialog.fms2 .fs-live-star-track .fs-goal-markers i{width:1px;height:100%;flex:0 0 1px;background:#1a103a99;box-shadow:1px 0 #efdcff55;border-radius:0}
 #famManualDialog.fms2 .fs-live-star-track[aria-valuenow="60"]>#fsLiveStarFill{background:linear-gradient(180deg,#fff0b7,#e8ab42 55%,#f6d480);box-shadow:0 0 10px #ffd27c}
 @media(prefers-reduced-motion:reduce){#famManualDialog.fms2 .fs-live-star-track>#fsLiveStarFill{transition:none}}
-</style></body></html>
+</style><script id="slayer-deep-links">
+(() => {
+  "use strict";
+  const params=new URLSearchParams(location.search);
+  if(params.get("view")==="quick-goal")return;
+  const tab=params.get("tab");
+  const basic={spirit:0,weapon:1,accessory:2,class:3,mastery:4,familiar:5};
+  const special=new Set(["tree","stars","legacy","soulweapon"]);
+  const management=new Set(["overview","road","reverse","profile","history","income"]);
+  const clicks={calculator:"diamondCategory",stage:"masterLaunch",quest:"questLaunch",growth:"lobbyGrowthOpen",settings:"settingGuideLaunch"};
+  const known=Object.hasOwn(basic,tab)||special.has(tab)||management.has(tab)||Object.hasOwn(clicks,tab)||["fusion","spirit-guide"].includes(tab);
+  if(!known)return;
+  const click=id=>document.getElementById(id)?.click();
+  function run(){
+    if(document.documentElement.classList.contains("dev-locked"))return;
+    if(Object.hasOwn(basic,tab))openCalculatorTab(basic[tab]);
+    else if(special.has(tab)||management.has(tab)){if(management.has(tab))click("lobbyGrowthOpen");openPlanner(tab);}
+    else if(tab==="fusion"){click("diamondCategory");openFamManual();}
+    else if(tab==="spirit-guide"){click("settingGuideLaunch");click("sgOpen");}
+    else click(clicks[tab]);
+  }
+  function ready(){
+    if(document.documentElement.classList.contains("dev-locked")){
+      const observer=new MutationObserver(()=>{if(!document.documentElement.classList.contains("dev-locked")){observer.disconnect();setTimeout(run,0);}});
+      observer.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+    }else run();
+  }
+  if(document.readyState==="complete")ready();else window.addEventListener("load",ready,{once:true});
+})();
+</script></body></html>
