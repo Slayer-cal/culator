@@ -2076,18 +2076,18 @@ function openFamManual(){
  function charge(required=0){
  if(busy||st.completed)return;
  const gem='<svg class="fs-gem" viewBox="0 0 32 28" aria-hidden="true"><path fill="#67eaff" stroke="#bcfaff" stroke-width="1" d="M7 2h18l6 9-15 15L1 11z"/><path fill="#26a9e8" d="M1 11h30L16 26z"/><path fill="#d4ffff" d="M7 2l5 9h8l5-9z"/><path fill="#56d9ff" d="M12 11h8l-4 15z"/><path fill="none" stroke="#e0ffff" d="M7 2l5 9-11 0m24-9-5 9h11"/></svg>', shortage=required>st.balance;
- popup('<div class="fs-store-demo"><h3>'+(shortage?'다이아 부족!':'다이아 충전')+'</h3>'+(shortage?'<p>부족한 다이아 '+fmtN(required-st.balance)+'</p>':'')+'<small class="fs-demo-note">시뮬레이터 전용 · 실제 결제 없음</small><button id="fsStoreProduct" class="fs-store-product"><span class="fs-store-gem"><i>1+1<br>EVENT</i>'+gem+'</span><span class="fs-store-copy"><b>67300 다이아몬드</b><small>이벤트 포함 총 134600 다이아몬드</small></span><span class="fs-store-key">🗝 +1100</span><span class="fs-store-price">109000 KRW</span></button><p class="fs-store-extra">시뮬레이터 추가 지급 20,000 다이아 · 총 154,600 다이아 충전</p><button id="fsCancel">닫기</button></div>');
+ popup('<div class="fs-store-demo"><h3>'+(shortage?'다이아 부족!':'다이아 충전')+'</h3>'+(shortage?'<p>부족한 다이아 '+fmtN(required-st.balance)+'</p>':'')+'<small class="fs-demo-note">시뮬레이터 전용</small><button id="fsStoreProduct" class="fs-store-product"><span class="fs-store-gem"><i>1+1<br>EVENT</i>'+gem+'</span><span class="fs-store-copy"><b>67300 다이아몬드</b><small>이벤트 포함 총 134600 다이아몬드</small></span><span class="fs-store-key">🗝 +1100</span><span class="fs-store-price">109000 KRW</span></button><p class="fs-store-extra">시뮬레이터 추가 지급 20,000 다이아 · 총 154,600 다이아 충전</p><button id="fsCancel">닫기</button></div>');
  el('fsStoreProduct').onclick=confirmDemo;el('fsCancel').onclick=closePop;
  function confirmDemo(){
- popup('<div class="fs-pay-demo"><header>Google Play <span>모의 결제</span></header><section class="fs-pay-item"><div class="fs-pay-icon">'+gem+'</div><div><b>67300 + 67300 DIAMOND</b><small>슬레이어 키우기</small></div><strong>₩109,000</strong></section><section class="fs-pay-row"><i>◇</i><div><small>예상 적립</small>+218포인트</div></section><section class="fs-pay-row"><i>▰</i><div>삼성 ****</div></section><footer><small>모의 결제입니다. 실제 청구 및 포인트 적립은 발생하지 않습니다.</small><button id="fsDemoBuy">모의 구매</button><button id="fsDemoCancel">취소</button></footer></div>');
+ popup('<div class="fs-pay-demo"><header>Google Play <span>시뮬레이터</span></header><section class="fs-pay-item"><div class="fs-pay-icon">'+gem+'</div><div><b>67300 + 67300 DIAMOND</b><small>슬레이어 키우기</small></div><strong>₩109,000</strong></section><section class="fs-pay-row"><i>◇</i><div><small>예상 적립</small>+218포인트</div></section><section class="fs-pay-row"><i>▰</i><div>삼성 ****</div></section><footer><button id="fsDemoBuy">구매</button><button id="fsDemoCancel">취소</button></footer></div>');
  el('fsDemoCancel').onclick=closePop;
  el('fsDemoBuy').onclick=()=>{
  const p=el('fsPopup');if(!p.open||busy||st.completed)return;
- popup('<div class="fs-pay-demo"><header>Google Play <span>모의 결제</span></header><div class="fs-pay-stage" id="fsDemoProcessing" role="status"><div class="fs-pay-spinner"><span>♙</span></div><p>처리 중</p><small>실제 결제 없음</small></div></div>');
+ popup('<div class="fs-pay-demo"><header>Google Play <span>시뮬레이터</span></header><div class="fs-pay-stage" id="fsDemoProcessing" role="status"><div class="fs-pay-spinner"><span>♙</span></div><p>처리 중</p></div></div>');
  setTimeout(()=>{
  if(!p.open||!d.open||!el('fsDemoProcessing')||st.completed)return;
  st.packs+=1;st.balance+=154600;save();render();
- popup('<div class="fs-pay-demo"><header>Google Play <span>모의 결제</span></header><div class="fs-pay-stage" role="status"><div class="fs-pay-check">✓</div><p>모의 결제 완료</p><small>+154,600 다이아 · 실제 청구 없음</small><button id="fsDemoDone">확인</button></div></div>');
+ popup('<div class="fs-pay-demo"><header>Google Play <span>시뮬레이터</span></header><div class="fs-pay-stage" role="status"><div class="fs-pay-check">✓</div><p>결제 완료</p><small>+154,600 다이아</small><button id="fsDemoDone">확인</button></div></div>');
  el('fsDemoDone').onclick=closePop;
  },950);
  };
