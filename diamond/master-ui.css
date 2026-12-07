@@ -99,10 +99,12 @@ html[data-theme=light] #masterExplorer .mx-reward-grid .mx-stat:nth-child(1) str
 @media(min-width:1101px){#masterExplorer .mx-resource-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#masterExplorer .mx-resource{padding:16px}#masterExplorer .mx-compare{gap:9px}#masterExplorer .mx-compare>div+div{padding-left:9px}#masterExplorer .mx-compare strong{font-size:clamp(17px,1.9vw,25px)}}
 @media(max-width:650px){#masterExplorer .mx-combat-grid{gap:8px}#masterExplorer .mx-combat-grid .mx-hp,#masterExplorer .mx-combat-grid .mx-atk{min-height:112px;padding:12px}#masterExplorer .mx-combat-grid .mx-hp strong,#masterExplorer .mx-combat-grid .mx-atk strong{font-size:clamp(24px,6.4vw,34px);overflow-wrap:anywhere;white-space:normal}#masterExplorer .mx-combat-grid .mx-enemy{padding:10px 12px}#masterExplorer .mx-resource{padding:15px}#masterExplorer .mx-compare{gap:12px}#masterExplorer .mx-compare>div+div{padding-left:12px}#masterExplorer .mx-compare strong{font-size:clamp(20px,5.5vw,28px)}}
 
-/* Farming duration controls: align numeric inputs and equal-width presets. */
-#masterExplorer .mx-farm-hours{grid-template-columns:minmax(150px,210px) minmax(0,1fr);align-items:end}
+/* Farming duration controls: online presets followed by offline input. */
+#masterExplorer .mx-farm-hours{grid-template-columns:minmax(0,1fr) minmax(120px,210px);align-items:end;gap:12px}
 #masterExplorer .mx-hours-online{display:grid;gap:6px;min-width:0}
-#masterExplorer .mx-hours-online>label{margin:0;font-size:14px;font-weight:700}
+#masterExplorer .mx-hours-online>label,#masterExplorer .mx-farm-hours>label{margin:0;font-size:14px;font-weight:700}
+#masterExplorer .mx-farm-hours>label{min-width:0}
+#masterExplorer .mx-farm-hours>label input{width:100%;box-sizing:border-box}
 #masterExplorer .mx-farm-hours .mx-period-switch{min-width:0}
-#masterExplorer .mx-farm-hours .mx-period-switch button{white-space:nowrap;min-width:0;min-height:44px}
-@media(max-width:600px){#masterExplorer .mx-farm-hours{grid-template-columns:minmax(0,1fr);gap:10px}#masterExplorer .mx-farm-hours>label{width:min(100%,210px)}#masterExplorer .mx-hours-online .mx-period-switch{width:100%;box-sizing:border-box}}
+#masterExplorer .mx-farm-hours .mx-period-switch button{white-space:nowrap;min-width:0;min-height:42px}
+@media(max-width:600px){#masterExplorer .mx-farm-hours{grid-template-columns:minmax(0,1fr) minmax(84px,27%);gap:8px}#masterExplorer .mx-farm-hours>label,#masterExplorer .mx-hours-online>label{font-size:12px;white-space:nowrap}#masterExplorer .mx-farm-hours .mx-period-switch{gap:2px;padding:3px}#masterExplorer .mx-farm-hours .mx-period-switch button{font-size:12px;padding:8px 2px;min-height:42px}}
