@@ -2131,8 +2131,8 @@ function openFamManual(){
  function fx(ok,target,bang=false,reveal=null,impactBuffer=null){
  return new Promise(resolve=>{
  arena.className='fs-arena active fs-v5 fs-expanded fs-v7 fs-single-ritual';
- const w=Math.max(1,arena.clientWidth),h=Math.max(1,arena.clientHeight),g=canvas.getContext('2d'),dpr=Math.min(devicePixelRatio||1,1.5),x=w/2,y=h*.46,T=Math.PI*2,R=Math.hypot(w,h),rate=Number(el('fsSpeed')?.value)||1.3;
- canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);g.setTransform(dpr,0,0,dpr,0,0);
+ const w=Math.max(1,arena.clientWidth),h=Math.max(1,arena.clientHeight),front=canvas.getContext('2d'),dpr=Math.min(devicePixelRatio||1,1.5),x=w/2,y=h*.46,T=Math.PI*2,R=Math.hypot(w,h),rate=Number(el('fsSpeed')?.value)||1.3;
+ let g=front;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);g.setTransform(dpr,0,0,dpr,0,0);const back=document.createElement('canvas');back.className='fs-ritual-back';back.width=canvas.width;back.height=canvas.height;back.setAttribute('aria-hidden','true');arena.insertBefore(back,canvas);const bg=back.getContext('2d');bg.setTransform(dpr,0,0,dpr,0,0);
  const palette={1:[160,165,180],2:[103,212,105],3:[103,212,105],4:[255,144,42],5:[255,144,42],6:[177,72,255],7:[177,72,255],8:[255,46,20],9:[255,46,20],10:[45,108,255],11:[255,186,25]},rgb=palette[target]||palette[8],pet=arena.querySelector('.fs-pet'),result=arena.querySelector('.fs-result'),clamp=v=>Math.max(0,Math.min(1,v)),rand=(a,b)=>a+Math.random()*(b-a),rgba=(v,a)=>'rgba('+v.join(',')+','+clamp(a)+')';
  const oldStyle=pet.style.cssText;pet.style.opacity='0';pet.style.transition='none';result.textContent='';
  arena.style.setProperty('--fx',rgba(rgb,1));
@@ -2162,9 +2162,9 @@ function openFamManual(){
  function frame(now){try{let t=Math.min(duration,(now-start)/1000*rate);g.clearRect(0,0,w,h);
  if(t<2.85){g.fillStyle='#000';g.fillRect(0,0,w,h);if(t<2.15)surge(t);whiteCard(t,t>=2.15)}
  else{let p=t-2.85;if(!hit){hit=true;if(ok){fusionImpact(true,impactBuffer);arena.classList.add('fs-win')}else{glassSound();arena.classList.add('fs-lost')}if(reveal){reveal();revealed=true}pet.style.opacity='1';arena.classList.add('fs-v7-reveal')}
- ritual(now/1000,clamp(p*18));if(ok)blast(p);else{glass(p);release(p);if(p>1.18&&!recovered){recovered=true;[880,1047,1318,1568,1760].forEach((hz,j)=>tone(hz,.018,.15/rate,j*.085/rate,hz*1.1))}}counter(p)}
- if(t<duration)requestAnimationFrame(frame);else{g.clearRect(0,0,w,h);pet.style.cssText=oldStyle;pet.style.opacity='1';arena.classList.remove('fs-v7-reveal');arena.classList.add('fs-verdict-pending');resolve()}}
- catch(e){console.error(e);g.clearRect(0,0,w,h);pet.style.cssText=oldStyle;if(!revealed&&reveal)reveal();resolve()}}
+ bg.clearRect(0,0,w,h);g=bg;try{ritual(now/1000,clamp(p*18))}finally{g=front}if(ok)blast(p);else{glass(p);release(p);if(p>1.18&&!recovered){recovered=true;[880,1047,1318,1568,1760].forEach((hz,j)=>tone(hz,.018,.15/rate,j*.085/rate,hz*1.1))}}counter(p)}
+ if(t<duration)requestAnimationFrame(frame);else{g.clearRect(0,0,w,h);back.remove();pet.style.cssText=oldStyle;pet.style.opacity='1';arena.classList.remove('fs-v7-reveal');arena.classList.add('fs-verdict-pending');resolve()}}
+ catch(e){console.error(e);g=front;g.clearRect(0,0,w,h);back.remove();pet.style.cssText=oldStyle;if(!revealed&&reveal)reveal();resolve()}}
  frame(start);
  })
 }
@@ -3132,4 +3132,11 @@ root.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();fini
 #famManualDialog.fms2 #fsArena.fs-single-ritual .fs-v7-single-art{width:100%;aspect-ratio:1;display:grid;place-items:center}
 #famManualDialog.fms2 #fsArena.fs-single-ritual .fs-v7-single .fs-game-tile{width:100%;max-width:none;margin:0}
 #famManualDialog.fms2 #fsArena.fs-single-ritual .fs-v7-single>b{position:absolute;top:calc(100% + 8px);left:0;right:0;font-size:15px;text-align:center;color:#f3e4ff;white-space:nowrap}
+</style><style id="fs-ritual-layer-fix">
+#famManualDialog.fms2 #fsArena{isolation:isolate}
+#famManualDialog.fms2 #fsArena .fs-idle-ring{z-index:1!important}
+#famManualDialog.fms2 #fsArena .fs-pet{z-index:5!important}
+#famManualDialog.fms2 #fsArena.fs-v7 canvas.fs-ritual-back{position:absolute;inset:0;width:100%;height:100%;z-index:2!important;pointer-events:none}
+#famManualDialog.fms2 #fsArena.fs-v7 canvas:not(.fs-ritual-back){z-index:7!important;pointer-events:none}
+#famManualDialog.fms2 #fsArena .fs-result{z-index:8!important}
 </style></body></html>
