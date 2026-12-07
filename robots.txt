@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /diamond-dev/
+Disallow: /diamond-dev-guild/
+Disallow: /luck-dps.html
+Sitemap: https://slgg.kr/sitemap.xml
