@@ -2041,7 +2041,7 @@ function openFamManual(){
  const iconColors=['#eaa33e','#57aaff','#57e4bd','#eac46c','#e85a40','#65d23b','#d650ad','#a164ef','#58d9aa','#e74640','#d3d8dd','#559ce9'];
  const famIcon=k=>k===null?'':'<svg class="fs-game-element" viewBox="0 0 26 26" aria-hidden="true" style="--element:'+iconColors[k]+'"><circle cx="13" cy="13" r="12" fill="#090a12" stroke="currentColor"/><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" opacity=".45"/><path d="'+iconPaths[k]+'" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 1)"/></svg>';
  const gradeTier=g=>g<2?'plain':g<4?'green':g<6?'orange':g<8?'hero':g<10?'legend':'myth';
- const starCount=g=>[0,1,2,3,4,5,4,5,3,4,5][g]||0;
+ const starCount=g=>[0,1,2,3,4,5,1,2,3,4,5][g]||0;
  const jewel=g=>'<svg class="fs-game-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5L15.4 7.7L22.5 8.8L17.5 14.1L18.7 21.5L12 18.1L5.3 21.5L6.5 14.1L1.5 8.8L8.6 7.7Z" fill="'+(g<6?'#ffc62d':'#f4482d')+'" stroke="'+(g<6?'#ffe9a0':'#ff9971')+'" stroke-width="1.2"/><path d="M12 3L12 12L3 9.3L9 8Z" fill="#fff3be" opacity=".8"/><path d="M12 12L17.3 20L12 17L6.5 20Z" fill="'+(g<6?'#ad6810':'#a51d16')+'" opacity=".85"/><path d="M12 3L15.2 8L12 12L17 14L21 9" fill="none" stroke="#ffdcac" stroke-width=".6"/></svg>';
  const art=(k,g,qty=null,sil=false)=>'<span class="fs-game-tile tier-'+gradeTier(g)+(sil?' is-sil':'')+'">'+(k===null?'<span class="fs-game-question">?</span>':rawArt(k,g))+famIcon(k)+(qty!==null?'<span class="fs-game-qty">×'+fmtN(qty)+'</span>':'')+'<span class="fs-game-stars">'+Array.from({length:starCount(g)},()=>jewel(g)).join('')+'</span></span>';
  const color=g=>g===9?'#ff4b65':g===10?'#55baff':'#bc82ff';
