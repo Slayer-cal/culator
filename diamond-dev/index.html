@@ -3280,4 +3280,33 @@ root.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();fini
 #famManualDialog.fms2 #fsWallet .fs-hud-packs,#famManualDialog.fms2 #fsWallet .fs-hud-key-action{background:#ffffff08;color:#d5c4e7}
 #famManualDialog.fms2 #fsWallet .fs-wallet #fsCharge:hover{box-shadow:0 0 12px #b788f777}
 @media(max-width:480px){#famManualDialog.fms2 #fsWallet .fs-wallet{gap:5px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.85fr)}#famManualDialog.fms2 #fsWallet .fs-wallet>div,#famManualDialog.fms2 #fsWallet .fs-wallet .fs-chest-open{padding:7px 5px!important;min-height:100px!important}#famManualDialog.fms2 #fsWallet .fs-wallet small,#famManualDialog.fms2 #fsWallet .fs-key-wallet-label{font-size:11px!important;gap:3px}#famManualDialog.fms2 #fsWallet .fs-wallet small svg,#famManualDialog.fms2 #fsWallet .fs-key-wallet-label img{width:15px!important;height:15px!important}#famManualDialog.fms2 #fsWallet .fs-wallet strong,#famManualDialog.fms2 #fsWallet .fs-wallet-total b,#famManualDialog.fms2 #fsWallet .fs-key-wallet-value b{font-size:clamp(15px,4vw,20px)!important}#famManualDialog.fms2 #fsWallet .fs-wallet #fsCharge{font-size:10px;white-space:normal}}
-</style></body></html>
+</style><script id="slayer-deep-links">
+(() => {
+  "use strict";
+  const params=new URLSearchParams(location.search);
+  if(params.get("view")==="quick-goal")return;
+  const tab=params.get("tab");
+  const basic={spirit:0,weapon:1,accessory:2,class:3,mastery:4,familiar:5};
+  const special=new Set(["tree","stars","legacy","soulweapon"]);
+  const management=new Set(["overview","road","reverse","profile","history","income"]);
+  const clicks={calculator:"diamondCategory",stage:"masterLaunch",quest:"questLaunch",growth:"lobbyGrowthOpen",settings:"settingGuideLaunch"};
+  const known=Object.hasOwn(basic,tab)||special.has(tab)||management.has(tab)||Object.hasOwn(clicks,tab)||["fusion","spirit-guide"].includes(tab);
+  if(!known)return;
+  const click=id=>document.getElementById(id)?.click();
+  function run(){
+    if(document.documentElement.classList.contains("dev-locked"))return;
+    if(Object.hasOwn(basic,tab))openCalculatorTab(basic[tab]);
+    else if(special.has(tab)||management.has(tab)){if(management.has(tab))click("lobbyGrowthOpen");openPlanner(tab);}
+    else if(tab==="fusion"){click("diamondCategory");openFamManual();}
+    else if(tab==="spirit-guide"){click("settingGuideLaunch");click("sgOpen");}
+    else click(clicks[tab]);
+  }
+  function ready(){
+    if(document.documentElement.classList.contains("dev-locked")){
+      const observer=new MutationObserver(()=>{if(!document.documentElement.classList.contains("dev-locked")){observer.disconnect();setTimeout(run,0);}});
+      observer.observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+    }else run();
+  }
+  if(document.readyState==="complete")ready();else window.addEventListener("load",ready,{once:true});
+})();
+</script></body></html>
