@@ -3520,4 +3520,15 @@ root.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();fini
 #calculatorMain :is(.mx-combat-grid,.mx-reward-grid){gap:8px}
 #calculatorMain .mx-resource{min-width:0}
 }
-</style></body></html>
+</style><style id="slgg-welcome-gold-final-v2">
+html #slayerHelpDialog[data-guide="home"] .welcome-original{--welcome-gold:#f0cb80;--welcome-gold-edge:#bf995b;--welcome-gold-button:#e6bd72;background:linear-gradient(145deg,color-mix(in srgb,#b98a3d 22%,var(--e-panel)),var(--e-panel) 90%);border:1px solid var(--welcome-gold-edge);box-shadow:0 0 22px #d8b46c25;color:var(--e-text)}
+html #slayerHelpDialog[data-guide="home"] .welcome-original::before{background:linear-gradient(90deg,transparent,var(--welcome-gold),transparent);height:3px}
+html #slayerHelpDialog[data-guide="home"] .welcome-original :is(.help-head h2,.help-emblem,.help-tip b,.help-tip-title,.welcome-essential,.welcome-essential b,#slayerHelpBack){color:var(--welcome-gold)}
+html #slayerHelpDialog[data-guide="home"] .welcome-original .help-emblem svg{filter:drop-shadow(0 0 7px #e4bf7855)}
+html #slayerHelpDialog[data-guide="home"] .welcome-original .help-links a{background:color-mix(in srgb,var(--welcome-gold) 15%,var(--e-panel));border-color:var(--welcome-gold-edge);color:var(--welcome-gold)}
+html #slayerHelpDialog[data-guide="home"] .welcome-original .help-links a:hover{background:color-mix(in srgb,var(--welcome-gold) 23%,var(--e-panel));border-color:var(--welcome-gold)}
+html #slayerHelpDialog[data-guide="home"] .welcome-original .help-tip{background:color-mix(in srgb,var(--welcome-gold) 8%,var(--e-panel));border-color:var(--welcome-gold-edge)}
+html #slayerHelpDialog[data-guide="home"] .welcome-original #slayerHelpOK{background:linear-gradient(100deg,#d8af65,#f1d69b);color:#292119;border-color:transparent}
+html[data-theme="light"] #slayerHelpDialog[data-guide="home"] .welcome-original{--welcome-gold:#80551b;--welcome-gold-edge:#bc944e;background:linear-gradient(145deg,#fff3d9,var(--e-panel) 90%);box-shadow:none}
+</style>
+</body></html>
