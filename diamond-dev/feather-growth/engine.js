@@ -30,13 +30,17 @@ function validate(d){
   return d;
 }
 function factor(d,item,l){return item.type==='spirit'?d.spirit[l]:d.equip[l]?.[0]}
+// User-provided spirit cost recurrence; l is the current level, not the next level.
+// Python round uses ties-to-even. Preserve the unrounded recurrence between levels.
+function roundEven(x){const f=Math.floor(x),r=x-f;return r===0.5?f+(f%2):Math.round(x);}
+const spiritMana=(()=>{let cost=300;const a=[300n];for(let l=1;l<=1000;l++){cost*=l%10===9?(l<100?1.78:1.242):(l<100?1.05:1.0132);const digits=BigInt(Math.trunc(cost)).toString().length;const scale=l>500&&digits>6?10**(digits-6):1;a.push(BigInt(roundEven(cost/scale))*BigInt(scale));}return a;})();
 function step(d,item,l){
   const f0=factor(d,item,l),f1=factor(d,item,l+1);
   if(!Number.isFinite(f0)||!Number.isFinite(f1)||f0<=0||f1<=f0)return null;
   if(l>=item.cap)return null;
   if(item.type==='spirit'){
     if(d.mana[l]===undefined)return null;
-    return {m:BigInt(d.mana[l]),c:30n*BigInt(l+1)**3n};
+    return {m:spiritMana[l],c:30n*BigInt(l+1)**3n};
   }
   const p=d.equip[l+1]?.[1];if(p===undefined)return null;
   // Rational cost factor, rounded down per workbook class formula.
