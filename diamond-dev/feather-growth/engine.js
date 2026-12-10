@@ -106,7 +106,28 @@ function allocate(d,items,budget,goal,mode){
     if(v.c>c)return '강화 큐브 부족';
     return '선택 성장 목표상 추가 추천 없음';
   });
+  if(m<0n||c<0n||used.reduce((t,v)=>t+v.m,0n)+m!==budget.m||used.reduce((t,v)=>t+v.c,0n)+c!==budget.c||levels.reduce((t,l,i)=>t+l-items[i].level,0)!==steps)throw Error('재화 정산 검증 실패: 결과를 표시하지 않습니다.');
   return {levels,used,m,c,steps,stats:stats(d,items,levels),reasons};
 }
-root.SLGGFeatherEngine={amount,integer,short,raw,validate,factor,step,stats,allocate};
+// Fail closed if an update changes the unit convention, level indexing or cost scale.
+function verifyCosts(d){
+  validate(d);
+  const checks=[
+    ['weapon',500,1000,95417966n],['weapon',502,1000,95990338n],
+    ['accessory',223,1000,28575633n],['accessory',249,1000,33681738n],
+    ['class',457,700,58388547n],['class',460,700,58962578n],
+    ['weapon',1250,1000,7719150122n],['accessory',1000,1000,2193060822n],
+    ['class',1200,700,4301937841n],['spirit',610,1000,6842973930n],['spirit',611,1000,6876627840n]
+  ];
+  if(amount('1A')!==1000n||amount('1B')!==1000000n||amount('1C')!==1000000000n||amount('1D')!==1000000000000n||amount('95.4B')!==95400000n)throw Error('게임 재화 단위 검증 실패');
+  for(const [type,l,costMilli,expected] of checks){
+    const v=step(d,{type,cap:1700,costMilli},l);
+    if(!v||v.c!==expected)throw Error('강화 비용 검증 실패: '+type+' +'+l);
+  }
+  let m=0n,c=0n;
+  for(let l=610;l<680;l++){const v=step(d,{type:'spirit',cap:1000},l);m+=v.m;c+=v.c}
+  if(m!==49858676000000000n||c!==566477567250n)throw Error('정령 누적 비용 검증 실패');
+  return true;
+}
+root.SLGGFeatherEngine={amount,integer,short,raw,validate,factor,step,stats,allocate,verifyCosts};
 })(typeof globalThis!=='undefined'?globalThis:this);
