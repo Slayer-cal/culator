@@ -2676,7 +2676,7 @@ function editRoadGoal(k){if(k===9&&roadGoals[k]?.soulweapon){openQuickGoalDialog
 const quickGoalMode=window.parent!==window&&new URLSearchParams(location.search).get('view')==='quick-goal';
 function notifyQuickGoalSaved(){if(quickGoalMode)window.parent.postMessage({type:'slayer-quick-goal-saved'},location.origin)}
 function openManualRoad(k){if(!roadGoals[k]?.manual){openQuickGoalDialog();return}let g=roadGoals[k]?.manual?roadGoals[k]:null,d=$('manualRoadDialog');d.dataset.key=g?String(k):'';$('manualRoadTitle').textContent=g?'성장 목표 수정':'성장 목표 직접 추가';$('manualRoadName').value=g?.name||'';$('manualRoadFrom').value=g?.from||'';$('manualRoadTo').value=g?.to||'';$('manualRoadCost').value=g?String(g.cost):'';$('manualRoadNote').value=g?.note||'';if(!d.open)d.showModal()}
-function openQuickGoalDialog(kind){const d=$('quickGoalDialog'),frame=$('quickGoalFrame');if(!d.open)d.showModal();let src='./index.html?view=quick-goal'+(kind==='soulweapon'?'&tab=soulweapon':'');if(frame.getAttribute('src')!==src)frame.src=src;else frame.contentWindow?.postMessage({type:'slayer-quick-goal-refresh',tab:kind},location.origin)}
+function openQuickGoalDialog(kind){const d=$('quickGoalDialog'),frame=$('quickGoalFrame');if(!d.open)d.showModal();let src='./legacy.html?view=quick-goal'+(kind==='soulweapon'?'&tab=soulweapon':'');if(frame.getAttribute('src')!==src)frame.src=src;else frame.contentWindow?.postMessage({type:'slayer-quick-goal-refresh',tab:kind},location.origin)}
 window.addEventListener('message',e=>{const frame=$('quickGoalFrame'),d=$('quickGoalDialog');if(e.origin!==location.origin||e.source!==frame?.contentWindow||e.data?.type!=='slayer-quick-goal-saved')return;roadGoals=readPlan('slayerDev13RoadGoals',{});$('quickGoalStatus').textContent='성장 목표를 저장했어요! 다른 목표도 계속 추가할 수 있어요.';document.dispatchEvent(new Event('slayer-soul-goal-saved'));if($('plannerDialog').open&&$('plannerDialog').dataset.kind==='road')openPlanner('road');if(d.open)d.focus({preventScroll:true})});
 window.addEventListener('message',e=>{if(quickGoalMode&&e.origin===location.origin&&e.source===window.parent&&e.data?.type==='slayer-quick-goal-refresh'){roadGoals=readPlan('slayerDev13RoadGoals',{});if(e.data.tab==='soulweapon')openSoulWorkspace()}});
 function saveManualRoad(){let d=$('manualRoadDialog'),name=$('manualRoadName').value.trim(),from=$('manualRoadFrom').value.trim(),to=$('manualRoadTo').value.trim(),raw=$('manualRoadCost').value,cost=Number(raw),note=$('manualRoadNote').value.trim();if(!name||!to||raw===''||!Number.isSafeInteger(cost)||cost<0){alert('목표명, 목표 상태 및 0 이상의 필요 다이아를 입력해 주세요.');return}let k=d.dataset.key||String(Date.now());while(!d.dataset.key&&roadGoals[k])k=String(Number(k)+1);let g={manual:true,name,from:from||'현재',to,cost,note,resources:note?[['메모',note],['비용 기준','직접 입력']]:[['비용 기준','직접 입력']],date:new Date().toISOString()};let next={...roadGoals,[k]:g};try{localStorage.setItem('slayerDev13RoadGoals',JSON.stringify(next));roadGoals=next;d.close();openPlanner('road')}catch(e){alert('저장 공간 설정을 확인해 주세요.')}}
@@ -3437,9 +3437,9 @@ root.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();fini
   if(params.get("view")==="quick-goal")return;
   const tab=params.get("tab");
   const basic={spirit:0,weapon:1,accessory:2,class:3,mastery:4,familiar:5};
-  const special=new Set(["tree","stars","legacy","soulweapon"]);
+  const special=new Set(["tree","stars","legacy","soulweapon","feather"]);
   const management=new Set(["overview","road","reverse","profile","history","income"]);
-  const clicks={calculator:"diamondCategory",stage:"masterLaunch",quest:"questLaunch",growth:"lobbyGrowthOpen",settings:"settingGuideLaunch"};
+  const clicks={calculator:"diamondCategory",stage:"masterLaunch",quest:"questLaunch",growth:"lobbyGrowthOpen",settings:"settingGuideLaunch",deck:"deckLabLaunch"};
   const known=Object.hasOwn(basic,tab)||special.has(tab)||management.has(tab)||Object.hasOwn(clicks,tab)||["fusion","spirit-guide"].includes(tab);
   if(!known)return;
   const click=id=>document.getElementById(id)?.click();
