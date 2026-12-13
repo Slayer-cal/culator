@@ -3748,14 +3748,42 @@ html:not(.quick-goal-mode) #calculatorMain[data-section=calculator][data-view=wo
 #calculatorMain .income-section .balance-panel label small{display:none}
 #calculatorMain .income-section .slgg3-income-disclosure{margin:0;padding:3px 0}
 #calculatorMain #incomeBreakdownPanel .income-components{grid-template-columns:repeat(4,minmax(0,1fr))}
-#calculatorMain #result.spirit-result .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:12px;padding:16px}
-#calculatorMain #result.spirit-result .hero>p{grid-column:1;grid-row:1;align-self:end;margin:0}
-#calculatorMain #result.spirit-result .hero>.number{grid-column:1;grid-row:2;align-self:start;margin:0;font-size:clamp(24px,2.2vw,38px)}
-#calculatorMain #result.spirit-result .hero>.completion-estimate{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;border:0;padding:0;margin:0}
-#calculatorMain #result.spirit-result .hero:has(.goal-sigil)>.completion-estimate{display:contents}
-#calculatorMain #result.spirit-result .hero .goal-sigil{grid-column:2;grid-row:1/span 2}
-#calculatorMain #result.spirit-result .hero .growth-route,#calculatorMain #result.spirit-result .hero .balance-result{grid-column:1/-1}
-#calculatorMain #result.spirit-result .hero .sigil-core{width:150px;max-width:100%}
-#calculatorMain #result.spirit-result .hero .sigil-days strong{font-size:36px!important}
+}
+</style>
+<style id="slgg-focused-typography-v32">
+/* Use Korean word boundaries, not arbitrary character breaks. Keep long prose flexible. */
+#calculatorMain[data-view=workspace] :is(#form,#resultContent,.income-section){word-break:keep-all;overflow-wrap:break-word}
+#calculatorMain[data-view=workspace] #resultContent{overflow-wrap:break-word}
+#calculatorMain[data-view=workspace] #tabs button .tab-label,#calculatorMain[data-view=workspace] #tabs button[data-planner=legacy] .tab-label{word-break:keep-all;overflow-wrap:normal;white-space:nowrap;letter-spacing:-.035em;font-size:13px}
+#calculatorMain[data-view=workspace] #tabs button{min-width:0}
+#calculatorMain[data-view=workspace] #form :is(.sp-simple-title,.sp-individual-row>strong,.sp-presets button b,.sp-presets button small,.sp-owned-serial .sp-rank,.slgg3-bulk label,.slgg2-progress-head strong){word-break:keep-all;overflow-wrap:normal;white-space:nowrap}
+#calculatorMain[data-view=workspace] #form .sp-presets button small{white-space:normal;line-height:1.45}
+#calculatorMain[data-view=workspace] #form :is(.sp-subnote,.note,.sp-heading p,.slgg2-progress-foot){white-space:normal;word-break:keep-all;overflow-wrap:break-word;line-height:1.65}
+#calculatorMain[data-view=workspace] #result :is(.hero>.number,.hero>.number .amount,.sigil-days,.sigil-days strong,.sigil-days span,.cash-total,.cash-total strong,.cash-total span,.balance-result>b,.growth-route b){white-space:nowrap;word-break:normal;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+#calculatorMain[data-view=workspace] #result .hero>.number{font-size:clamp(23px,3vw,36px);max-width:100%;display:flex;justify-content:center;align-items:center;gap:5px}
+#calculatorMain[data-view=workspace] #result .hero>.number .diamond{flex-shrink:0}
+#calculatorMain[data-view=workspace] #result .balance-result{grid-template-columns:minmax(0,1fr) auto}
+#calculatorMain[data-view=workspace] #result :is(.stat,.cash-note>div){gap:8px}
+#calculatorMain[data-view=workspace] #result :is(.stat,.cash-note>div)>b{word-break:keep-all;overflow-wrap:break-word;flex-shrink:0;max-width:65%;text-align:right}
+#calculatorMain[data-view=workspace] #result .growth-route{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr)}
+#calculatorMain[data-view=workspace] #result .growth-route b{white-space:normal;word-break:keep-all;overflow-wrap:break-word}
+#calculatorMain[data-view=workspace] .income-section :is(.income-label,#dailyTotal,#dailyMonthly){word-break:keep-all;overflow-wrap:normal;white-space:nowrap}
+#calculatorMain[data-view=workspace] .income-section :is(#dailyTotal,#dailyMonthly){font-size:clamp(17px,2vw,23px);letter-spacing:-.045em}
+#calculatorMain[data-view=workspace] #incomeBreakdownPanel .income-components :is(span,b){word-break:keep-all;overflow-wrap:normal}
+#calculatorMain[data-view=workspace] #incomeBreakdownPanel .income-components b{white-space:nowrap}
+@media(min-width:761px) and (max-width:1099px){
+#calculatorMain[data-view=workspace] #tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#calculatorMain[data-view=workspace] #tabs button .tab-label{font-size:12px;white-space:normal}
+}
+@media(max-width:760px){
+#calculatorMain[data-view=workspace] #tabs button .tab-label,#calculatorMain[data-view=workspace] #tabs button[data-planner=legacy] .tab-label{white-space:normal;font-size:12px}
+#calculatorMain[data-view=workspace] #result .hero>.number{font-size:clamp(22px,6vw,36px)}
+#calculatorMain[data-view=workspace] .income-section :is(#dailyTotal,#dailyMonthly){font-size:clamp(14px,4.2vw,23px)}
+#calculatorMain[data-view=workspace] .income-section .income-label{white-space:normal}
+}
+@media(max-width:360px){
+#calculatorMain[data-view=workspace] #form .slgg3-sp-tools strong{white-space:normal}
+#calculatorMain[data-view=workspace] #form #spIndividualRows:not(.slgg3-show-skill) .sp-individual-grid{grid-template-columns:minmax(0,1fr)}
+#calculatorMain[data-view=workspace] #result .cash-total{font-size:16px}
 }
 </style></body></html>
