@@ -3708,29 +3708,10 @@ html #slayerHelpDialog[data-guide="home"] .welcome-original #slayerHelpOK{backgr
 html[data-theme="light"] #slayerHelpDialog[data-guide="home"] .welcome-original{--welcome-gold:#80551b;--welcome-gold-edge:#bc944e;background:linear-gradient(145deg,#fff3d9,var(--e-panel) 90%);box-shadow:none}
 </style>
 
-<style id="slgg-desktop-wide-v22">
-/* Desktop calculator workspace only; preserve lobby, embedded planner and mobile. */
-@media(min-width:1100px){
-html:not(.quick-goal-mode) body:has(>#calculatorMain[data-section=calculator][data-view=workspace]){--slgg-shell-width:1600px;--slgg-shell-gutter:20px}
-html:not(.quick-goal-mode) body>#calculatorMain[data-section=calculator][data-view=workspace]{max-width:1600px;width:calc(100% - 40px);padding:20px}
-html:not(.quick-goal-mode) #calculatorMain[data-section=calculator][data-view=workspace] #calculatorWorkspace>.layout{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
+<style id="slgg-desktop-focused-v31">
+/* Restore pre-wide shell; keep the spirit result in view on desktop. */
+@media(min-width:761px){
 html:not(.quick-goal-mode) #calculatorMain[data-section=calculator][data-view=workspace] #calculatorWorkspace>.layout:has(>#form.spirit-workspace)>#result{position:sticky;top:16px;align-self:start}
-html:not(.quick-goal-mode) #calculatorMain[data-section=calculator][data-view=workspace] #form.spirit-workspace .sp-presets{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-html:not(.quick-goal-mode) #calculatorMain[data-section=calculator][data-view=workspace] #form.spirit-workspace .sp-presets button{min-height:70px}
-html:not(.quick-goal-mode) #calculatorMain[data-section=calculator][data-view=workspace] #form.spirit-workspace .sp-owned-serial{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-html:not(.quick-goal-mode) #calculatorMain[data-section=calculator][data-view=workspace] #form.spirit-workspace .sp-owned-serial label{grid-template-columns:minmax(0,1fr);gap:4px;text-align:center;padding:5px}
-html:not(.quick-goal-mode) #calculatorMain[data-section=calculator][data-view=workspace] #form.spirit-workspace #spIndividualRows .sp-individual-row{gap:10px;padding:6px 4px}
-html:not(.quick-goal-mode) #calculatorMain[data-section=calculator][data-view=workspace] #form.spirit-workspace #spIndividualRows .sp-individual-row label:not([hidden]){font-size:12px}
-html:not(.quick-goal-mode) #calculatorMain[data-section=calculator][data-view=workspace] #form.spirit-workspace #spIndividualRows select{min-height:40px;font-size:15px}
-}
-@media(min-width:1500px){
-html:not(.quick-goal-mode) #calculatorMain[data-section=calculator][data-view=workspace] #form.spirit-workspace #spIndividualRows .sp-individual-row:has(label[hidden] ~ label[hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-html:not(.quick-goal-mode) #calculatorMain[data-section=calculator][data-view=workspace] #form.spirit-workspace #spIndividualRows .sp-individual-grid:not(:has(.sp-individual-row:not([hidden]) label:nth-of-type(2):not([hidden]))):not(:has(.sp-individual-row:not([hidden]) label:nth-of-type(3):not([hidden]))){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
-html:not(.quick-goal-mode) #calculatorMain[data-section=calculator][data-view=workspace] #form.spirit-workspace .sp-owned-serial label{grid-template-columns:minmax(0,1fr) minmax(45px,44%);align-items:center}
-}
-@media(min-width:2200px){
-html:not(.quick-goal-mode) body:has(>#calculatorMain[data-section=calculator][data-view=workspace]){--slgg-shell-width:1800px}
-html:not(.quick-goal-mode) body>#calculatorMain[data-section=calculator][data-view=workspace]{max-width:1800px}
 }
 </style>
 
@@ -3754,9 +3735,7 @@ html:not(.quick-goal-mode) body>#calculatorMain[data-section=calculator][data-vi
 #calculatorMain #form.spirit-workspace #spIndividualRows:not(.slgg3-show-skill) select{font-size:14px;width:100%}
 #calculatorMain #form.spirit-workspace #spIndividualRows:not(.slgg3-show-skill) .sp-individual-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 @media(min-width:1100px){
-html:not(.quick-goal-mode) body:has(>#calculatorMain[data-section=calculator][data-view=workspace]){--slgg-shell-width:1800px;--slgg-shell-gutter:18px}
-html:not(.quick-goal-mode) body>#calculatorMain[data-section=calculator][data-view=workspace]{max-width:1800px;width:calc(100% - 36px)}
-#calculatorMain[data-view=workspace] #tabs{grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+#calculatorMain[data-view=workspace] #tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
 #calculatorMain[data-view=workspace] #tabs button{min-height:68px;padding:8px 3px;gap:5px}
 #calculatorMain[data-view=workspace] #tabs button .tab-label{font-size:12px;white-space:normal;word-break:keep-all}
 #calculatorMain .income-section{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px 12px;padding:12px;margin-bottom:12px}
@@ -3779,6 +3758,4 @@ html:not(.quick-goal-mode) body>#calculatorMain[data-section=calculator][data-vi
 #calculatorMain #result.spirit-result .hero .sigil-core{width:150px;max-width:100%}
 #calculatorMain #result.spirit-result .hero .sigil-days strong{font-size:36px!important}
 }
-@media(min-width:1550px){#calculatorMain #form.spirit-workspace #spIndividualRows:not(.slgg3-show-skill) .sp-individual-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:2200px){html:not(.quick-goal-mode) body:has(>#calculatorMain[data-section=calculator][data-view=workspace]){--slgg-shell-width:2100px}html:not(.quick-goal-mode) body>#calculatorMain[data-section=calculator][data-view=workspace]{max-width:2100px}}
 </style></body></html>
