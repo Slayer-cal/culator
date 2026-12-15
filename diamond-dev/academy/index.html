@@ -312,7 +312,7 @@ html[data-theme=light] #view .cg-navigator{--cg-arrow-tone:#34465c}
 #view .cg-navigator .cg-snake-note{display:none}
 @media(max-width:767px){
 #view .cg-navigator .cg-linear-scroll{overflow:visible;padding:8px 0;overscroll-behavior-x:auto}
-#view .cg-navigator .cg-linear-track{display:grid;width:100%;min-width:0;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);grid-template-rows:auto 32px auto 32px auto 32px auto;align-items:center;gap:0}
+#view .cg-navigator .cg-linear-track{display:grid;width:100%;min-width:0;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);grid-template-rows:auto 64px auto 64px auto 64px auto;align-items:center;gap:0}
 #view .cg-navigator .cg-linear-track .cg-order-tile{grid-row:var(--snake-row);grid-column:var(--snake-col);width:100%;min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:19px 56px 21px 39px 19px;gap:3px;padding:6px 1px;align-items:center;justify-items:center;text-align:center}
 #view .cg-navigator .cg-linear-track .cg-order-tile .cg-icon{width:56px;height:56px;max-width:100%;border-radius:8px}
 #view .cg-navigator .cg-linear-track .cg-tile-index{font-size:13px;font-weight:750}
@@ -323,8 +323,8 @@ html[data-theme=light] #view .cg-navigator{--cg-arrow-tone:#34465c}
 #view .cg-navigator .cg-linear-track .cg-flow-arrow:after{font-size:26px;font-weight:900;line-height:1}
 #view .cg-navigator .cg-linear-track .cg-snake-right:after{content:'→'}
 #view .cg-navigator .cg-linear-track .cg-snake-left:after{content:'←'}
-#view .cg-navigator .cg-linear-track .cg-snake-turn{margin:0;align-self:center}
-#view .cg-navigator .cg-linear-track .cg-snake-turn:after{content:'↓';font-size:29px}
+#view .cg-navigator .cg-linear-track .cg-snake-turn{margin:0;align-self:center;justify-self:center;height:40px;display:grid;place-items:center}
+#view .cg-navigator .cg-linear-track .cg-snake-turn:after{content:'↓';font-size:30px;line-height:1}
 #view .cg-navigator .cg-scroll-nav{display:none}
 #view .cg-navigator .cg-snake-note{display:block;text-align:center;font-size:13px!important;color:var(--muted);margin:4px 0 8px}
 #view .cg-navigator .cg-selected-head .cg-icon,#view .cg-navigator .cg-skill .cg-icon{width:56px;height:56px}
