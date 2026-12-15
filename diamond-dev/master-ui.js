@@ -73,6 +73,13 @@ function renderUnified(){
 #masterExplorer .mx-inline-compare label{display:grid;gap:6px;font-size:13px}
 #masterExplorer .mx-inline-compare input{min-height:44px;font-size:16px}
 #masterExplorer .mx-inline-compare .mx-dialog-calc{min-height:48px;width:100%;font-size:15px;font-weight:800;border:1px solid var(--mint);border-radius:10px;background:var(--e-field);color:var(--mint)}
+#masterExplorer #mxstageinfo{display:grid;gap:22px;margin-top:18px}
+#masterExplorer #mxstageinfo[hidden]{display:none!important}
+#masterExplorer #mxstageinfo .mx-block{margin:0;min-width:0}
+#masterExplorer #mxstageinfo .mx-block-head{margin:0 0 14px;gap:8px;flex-wrap:wrap}
+#masterExplorer #mxstageinfo .mx-combat-grid,#masterExplorer #mxstageinfo .mx-reward-grid{gap:12px}
+#masterExplorer #mxstageinfo .mx-stage-hero{margin:0}
+@media(max-width:520px){#masterExplorer #mxstageinfo{gap:18px}#masterExplorer #mxstageinfo .mx-block-head{margin-bottom:12px}#masterExplorer #mxstageinfo .mx-combat-grid,#masterExplorer #mxstageinfo .mx-reward-grid{gap:8px}}
 #masterExplorer .mx-group-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
 #masterExplorer .mx-group-nav button{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;padding:16px;border:1px solid var(--e-edge);border-radius:14px;background:var(--e-panel);color:var(--e-text);min-width:0}
 #masterExplorer .mx-group-nav button[aria-pressed=true]{border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}
