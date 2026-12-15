@@ -243,7 +243,7 @@ async function renderDeckCapture(id){
   await refreshGuideDeckRows();
   if(!Array.isArray(guideDeckRemote))throw Error('remote unavailable');
   let raw=null;
-  for(const row of guideDeckRemote.filter(isHighlightDeck)){
+  for(const row of guideDeckRemote.filter(row=>isHighlightDeck(row)||row[0]==='등반')){
    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(row)));
    if([...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,'0')).join('')===id){raw=row;break}
   }
