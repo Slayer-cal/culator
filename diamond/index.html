@@ -4691,11 +4691,14 @@ html.quick-goal-mode #calculatorMain>#slggPlatformWelcome,html.quick-goal-mode #
 #calculatorMain[data-section=lobby][data-home-shell-ready=true]>#slggPlatformWelcome{display:block!important;order:-10;opacity:1;visibility:visible!important}
 #calculatorMain[data-section=lobby][data-home-shell-ready=true]>#slggCHighlights{order:-7}
 #calculatorMain[data-section=lobby][data-home-shell-ready=true]>#slggPlatformCommunity{order:-4}
-@keyframes slggHomeGreetingV5{from{opacity:.15}to{opacity:1}}
+@keyframes slggHomeGreetingV5{from{opacity:0}to{opacity:1}}
+@keyframes slggGreetingTextV6{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes slggHomeRevealV5{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 #calculatorMain[data-section=lobby][data-home-shell-ready=true][data-home-motion=play]>#slggPlatformWelcome{animation:slggHomeGreetingV5 450ms ease-out both!important}
 #calculatorMain[data-section=lobby][data-home-shell-ready=true][data-home-motion=play]>#slggCHighlights{animation:slggHomeRevealV5 650ms cubic-bezier(.22,.75,.25,1) 350ms both!important}
 #calculatorMain[data-section=lobby][data-home-shell-ready=true][data-home-motion=play]>#slggPlatformCommunity{animation:slggHomeRevealV5 700ms cubic-bezier(.22,.75,.25,1) 650ms both!important}
+#calculatorMain[data-section=lobby][data-home-shell-ready=true][data-home-motion=play]>#slggPlatformWelcome h2{animation:slggGreetingTextV6 700ms cubic-bezier(.22,.75,.25,1) both!important}
 @media(prefers-reduced-motion:reduce){#calculatorMain[data-section=lobby][data-home-motion=play]>:is(#slggPlatformWelcome,#slggCHighlights,#slggPlatformCommunity){animation:none!important}}
+@media(prefers-reduced-motion:reduce){#calculatorMain[data-section=lobby][data-home-motion=play]>#slggPlatformWelcome h2{animation:none!important}}
 html.quick-goal-mode #calculatorMain>#slggPlatformWelcome,html.quick-goal-mode #calculatorMain>#slggCHighlights,html.quick-goal-mode #calculatorMain>#slggPlatformCommunity{display:none!important}
 </style></body></html>
