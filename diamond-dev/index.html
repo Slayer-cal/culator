@@ -4305,7 +4305,15 @@ const foot=document.createElement('div');foot.className='sp-foot';foot.textConte
 const welcome=document.createElement('section');welcome.id='slggPlatformWelcome';welcome.innerHTML='<h2>슬레이어님의 성장 플래너</h2><p>성장 계산, 스테이지 정보, 공략과 길드 모집을 한곳에서 확인하세요.</p>';
 const quick=document.createElement('section');quick.id='slggPlatformQuick';const h=document.createElement('h3');h.textContent='성장 도구';const list=document.createElement('div');list.className='sp-quick-grid';for(const e of entries.filter(e=>['diamondCategory','masterLaunch','settingGuideLaunch'].includes(e[0])))list.append(menuButton(e,true));quick.append(h,list);
 const community=document.createElement('section');community.id='slggPlatformCommunity';community.innerHTML='<h3>추천 콘텐츠</h3><div class="sp-community-grid"><article><h4>☆ 지금 뜨는 추천 덱</h4><p>유저 등록 덱 주간 랭킹 · 준비 중</p><a href="./academy/?category=스킬덱">공식 추천 덱 보기 ›</a></article><article id="spGuildPanel"><h4>길드 모집</h4><p>우리 서버의 길드를 찾아보세요.</p></article></div>';const guild=by('slggGuildRecruit');if(guild)community.querySelector('#spGuildPanel').append(guild);const season=by('seasonDeckNotice'),rookie=main.querySelector('.rookie-guide-links');if(season&&rookie){rookie.append(season);by('seasonDeckTitle').textContent='추천 덱 안내';season.querySelector('p').textContent='최신 스킬 세팅 · 콘텐츠별 추천 덱'}const settings=by('slggSettingsDialog');if(settings){const b=document.createElement('button');b.type='button';b.className='settings-row';b.innerHTML='<span class="settings-label"><b>나의 성장 관리</b><small>저장한 목표 및 성장 기록</small></span><span aria-hidden="true">›</span>';b.onclick=()=>{settings.close();by('lobbyGrowthOpen')?.click()};settings.querySelector('.settings-list')?.prepend(b)}main.append(nav,welcome,quick,community);
-function sync(){const section=main.dataset.section;for(const b of nav.querySelectorAll('button')){const e=entries.find(x=>x[0]===b.dataset.route),on=e[0]==='home'?section==='lobby':!!e[3]&&e[3]===section;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}}
+const highlights=document.createElement('section');highlights.id='slggCHighlights';highlights.setAttribute('aria-label','주요 가이드');
+for(const [id,title,desc,action,color] of [['rookie','초보자 가이드','쿠폰 · 성장 순서 · 필수 공략','가이드 바로가기','gold'],['recommendDeck','추천 덱 안내','최신 스킬 세팅 · 콘텐츠별 추천 덱','추천 덱 바로가기','mint']]){const b=document.createElement('button');b.type='button';b.className='c-highlight c-'+color;const e=entries.find(x=>x[0]===id);b.append(icon(e[2]));const copy=document.createElement('span');copy.className='c-copy';const strong=document.createElement('strong');strong.textContent=title;const small=document.createElement('small');small.textContent=desc;copy.append(strong,small);b.append(copy);const go=document.createElement('span');go.className='c-go';go.textContent=action+' ›';b.append(go);b.onclick=()=>invoke(id);highlights.append(b)}main.append(highlights);
+const descriptions={diamondCategory:'성장 비용 · 필요 다이아',masterLaunch:'보스 정보 · 재화 수급량',settingGuideLaunch:'콘텐츠별 최적 세팅'};for(const b of list.querySelectorAll('button')){const small=document.createElement('small');small.textContent=descriptions[b.dataset.route];b.append(small)}
+const guildPanel=community.querySelector('#spGuildPanel');const guildLink=by('slggGuildRecruit');if(guildLink){guildLink.hidden=true;const b=document.createElement('button');b.type='button';b.className='c-community-action';b.textContent='길드 모집 전체 보기 ›';b.onclick=()=>guildLink.click();guildPanel.append(b)}
+const rankPanel=community.querySelector('article');rankPanel.querySelector('a').className='c-community-action';rankPanel.querySelector('p').textContent='유저 등록 덱 랭킹은 준비 중입니다.';rankPanel.querySelector('a').textContent='공식 추천 덱 보기 ›';
+for(const [panel,route] of [[rankPanel,'recommendDeck'],[guildPanel,'slggGuildRecruit']]){const title=panel.querySelector('h4');title.textContent=route==='recommendDeck'?'지금 뜨는 추천 덱':'길드 모집';title.prepend(icon(entries.find(e=>e[0]===route)[2]));}
+const toggle=document.createElement('button');toggle.type='button';toggle.className='c-nav-toggle';toggle.title='사이드바 접기 또는 펼치기';toggle.setAttribute('aria-label',toggle.title);toggle.append(icon('M4 6h16M4 12h16M4 18h16'));toggle.setAttribute('aria-expanded','true');nav.prepend(toggle);toggle.onclick=()=>{const collapsed=main.classList.toggle('c-nav-collapsed');toggle.setAttribute('aria-expanded',String(!collapsed))};for(const b of nav.querySelectorAll('[data-route]')){b.title=b.textContent;b.setAttribute('aria-label',b.textContent)}
+
+function sync(){const section=main.dataset.section;for(const b of nav.querySelectorAll('button')){const e=entries.find(x=>x[0]===b.dataset.route);if(!e)continue;const on=e[0]==='home'?section==='lobby':!!e[3]&&e[3]===section;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}}
 new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:['data-section']});sync();
 function enable(){main.dataset.platform='ready'}
 if(main.dataset.cinematic==='done')enable();else{const ob=new MutationObserver(()=>{if(main.dataset.cinematic==='done'||!main.classList.contains('lobby-intro')){ob.disconnect();enable()}});ob.observe(main,{attributes:true,attributeFilter:['data-cinematic','class']});}
@@ -4335,4 +4343,34 @@ if(main.dataset.cinematic==='done')enable();else{const ob=new MutationObserver((
 #spGuildPanel #slggGuildRecruit{animation:none!important;min-height:0!important;box-shadow:none!important;padding:8px!important}
 html.quick-goal-mode #slggPlatformCommunity{display:none!important}
 @media(max-width:800px){#slggPlatformQuick .sp-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#slggPlatformQuick button{min-height:84px;padding:9px;font-size:12px}#calculatorMain[data-platform=ready][data-section=lobby] .rookie-guide-links>a.rookie-primary,#calculatorMain[data-platform=ready][data-section=lobby] #seasonDeckNotice{min-height:112px!important;padding:10px!important}#calculatorMain[data-platform=ready][data-section=lobby] #seasonDeckTitle{font-size:14px!important}.sp-community-grid{grid-template-columns:1fr}}
+</style><style id="slgg-c-home-polish">
+#slggCHighlights{display:none}
+#calculatorMain[data-platform=ready][data-section=lobby] #rookieGuides{display:none!important}
+#calculatorMain[data-platform=ready][data-section=lobby]>#slggCHighlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;order:-7}
+#slggCHighlights .c-highlight{--c-tone:#e6c480;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;text-align:left;gap:8px 12px;padding:16px!important;min-height:112px;width:100%;margin:0;border:1px solid color-mix(in srgb,var(--c-tone) 55%,var(--e-edge));border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--c-tone) 12%,var(--e-panel)),var(--e-panel));color:var(--c-tone);box-shadow:none;animation:none;transform:none}
+#slggCHighlights .c-mint{--c-tone:#83dfb5}
+html[data-theme=light] #slggCHighlights .c-gold{--c-tone:#8a611d}
+html[data-theme=light] #slggCHighlights .c-mint{--c-tone:#176c50}
+#slggCHighlights svg{width:28px;height:28px}
+#slggCHighlights .c-copy{display:grid;gap:4px;min-width:0}
+#slggCHighlights strong{font-size:17px;line-height:1.4}
+#slggCHighlights small,#slggPlatformQuick small{font-size:12px;line-height:1.5;color:var(--e-muted);font-weight:400}
+#slggCHighlights .c-go{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--c-tone) 24%,transparent);padding-top:9px;font-size:12px;font-weight:700}
+#slggCHighlights button:hover{border-color:var(--c-tone);background:color-mix(in srgb,var(--c-tone) 17%,var(--e-panel))}
+#slggPlatformQuick button{gap:6px;min-height:116px;background:linear-gradient(135deg,var(--e-field),var(--e-panel))}
+#slggPlatformQuick button .sp-label{flex:none;font-size:15px}
+#slggPlatformQuick button:hover{border-color:var(--mint)}
+#slggPlatformCommunity .sp-community-grid article{min-height:158px;gap:12px}
+#slggPlatformCommunity .sp-community-grid h4{display:flex;align-items:center;gap:9px;font-size:16px}
+#slggPlatformCommunity h4 svg{width:22px;height:22px;color:var(--mint)}
+#spGuildPanel h4 svg{color:#c8a45e}
+#spGuildPanel #slggGuildRecruit[hidden]{display:none!important}
+#slggPlatformCommunity .c-community-action{display:block;width:100%;margin-top:auto;padding:10px 12px;text-align:center;font-size:13px;font-weight:700;text-decoration:none;color:var(--e-text);border:1px solid var(--e-edge);border-radius:7px;background:var(--e-field);box-shadow:none;animation:none}
+#slggPlatformCommunity .c-community-action:hover{border-color:var(--mint)}
+#slggPlatformNav button{justify-content:flex-start}
+#slggPlatformNav .sp-label{text-align:left}
+#slggPlatformNav .c-nav-toggle{width:42px;min-height:40px;padding:8px;justify-content:center}
+@media(min-width:801px){html:not(.quick-goal-mode) #calculatorMain[data-platform=ready].c-nav-collapsed{padding-left:76px!important}#calculatorMain[data-platform=ready].c-nav-collapsed>#slggPlatformNav{width:58px;padding-right:7px}#slggPlatformNav .sp-heading{padding-left:12px} .c-nav-collapsed #slggPlatformNav :is(.sp-label,.sp-heading,.sp-foot){display:none} .c-nav-collapsed #slggPlatformNav button{justify-content:center;padding:9px}}
+@media(max-width:800px){#slggPlatformNav .c-nav-toggle{display:none}#slggPlatformNav button{justify-content:center}#slggPlatformNav .sp-label{text-align:center}#calculatorMain[data-platform=ready][data-section=lobby]>#slggCHighlights{gap:8px}#slggCHighlights .c-highlight{grid-template-columns:22px minmax(0,1fr);gap:6px;padding:11px!important;min-height:112px}#slggCHighlights svg{width:21px;height:21px}#slggCHighlights strong{font-size:14px}#slggCHighlights small{font-size:11px}#slggCHighlights .c-go{font-size:11px}#slggPlatformQuick button{min-height:96px;padding:10px 8px}#slggPlatformQuick button .sp-label{font-size:12px}#slggPlatformQuick small{font-size:10px}#slggPlatformCommunity .sp-community-grid article{min-height:132px}}
+html.quick-goal-mode #slggCHighlights{display:none!important}
 </style></body></html>
