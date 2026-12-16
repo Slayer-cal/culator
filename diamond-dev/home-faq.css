@@ -39,3 +39,15 @@ html[data-slgg-entry-phase=body] #calculatorMain>#slggHomeFAQ{animation:slggEntr
 #slggHomeFAQ .faq-answer{margin:0!important;padding:9px 11px!important}
 #slggHomeFAQ .faq-all,#slggHomeFAQ .faq-guide{margin:0!important;min-height:34px}
 @media(max-width:600px){#slggHomeFAQ .faq-head{gap:7px!important}#slggHomeFAQ .faq-symbol{flex-basis:32px;height:32px;font-size:19px}#slggHomeFAQ .faq-head h2{font-size:17px}#slggHomeFAQ .faq-fold{font-size:12px;padding:5px 8px}#slggHomeFAQ .faq-intro{gap:5px 8px}#slggHomeFAQ .faq-list>details>summary{font-size:13px}}
+
+/* FAQ v4: centered disclosure chevron and semantic Q/A contrast. */
+#slggHomeFAQ .faq-fold{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;line-height:1.25!important;text-align:center!important}
+#slggHomeFAQ .faq-fold-arrow{display:block;flex:0 0 8px;width:8px;height:8px;box-sizing:border-box;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transform-origin:center}
+#slggHomeFAQ .faq-fold[aria-expanded=true] .faq-fold-arrow{transform:translateY(2px) rotate(225deg)}
+#slggHomeFAQ .faq-list>details>summary{color:var(--faq-ink);background:color-mix(in srgb,#b38a3e 12%,var(--faq-field));font-weight:750}
+#slggHomeFAQ .faq-list>details>summary>b{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;min-height:23px;border-radius:5px;background:#edc875;color:#30220b;font-size:12px;font-weight:850;line-height:1.2}
+#slggHomeFAQ .faq-list>details>.faq-answer{background:color-mix(in srgb,#388f75 9%,var(--faq-panel));color:var(--faq-ink);font-weight:500;border-top:1px solid color-mix(in srgb,#388f75 32%,var(--faq-edge));align-items:start;grid-template-columns:minmax(24px,auto) minmax(0,1fr)}
+#slggHomeFAQ .faq-answer>b{display:inline-flex;align-items:center;justify-content:center;min-height:23px;border-radius:5px;background:#a9e0cb;color:#123b2d;font-weight:850;line-height:1.2;padding:2px 5px;box-sizing:border-box}
+#slggHomeFAQ .faq-list>details.faq-warning>summary{background:color-mix(in srgb,#b52c38 10%,var(--faq-field))}
+#slggHomeFAQ .faq-list>details.faq-warning>summary>b,#slggHomeFAQ .faq-warning .faq-answer>b{background:#b52c38;color:#fff}
+#slggHomeFAQ .faq-list>details.faq-warning>.faq-answer{background:color-mix(in srgb,#b52c38 8%,var(--faq-panel));border-top-color:color-mix(in srgb,#b52c38 40%,var(--faq-edge))}
