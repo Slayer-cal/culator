@@ -146,6 +146,6 @@ function renderUnified(){
  $('mxseparate').onchange=()=>{separateOff=$('mxseparate').checked;$('mxoffwrap').hidden=!separateOff;if(!separateOff){off=stage;$('mxoff').value=stage}farming()};
  root.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{period=b.dataset.period;root.querySelectorAll('[data-period]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));farming()});update();mode(stageTab)
 }
-launch.onclick=()=>{main.classList.add('master-mode');root.hidden=false;launch.setAttribute('aria-pressed','true');['diamondCategory'].forEach(id=>$(id).setAttribute('aria-pressed','false'));renderUnified()};
+window.slggRenderStage=()=>{main.classList.add('master-mode');root.hidden=false;launch.setAttribute('aria-pressed','true');$('diamondCategory').setAttribute('aria-pressed','false');try{renderUnified()}catch(error){console.error('SLGG stage render:',error);$('mxbody').textContent='스테이지 정보를 표시하지 못했습니다. 새로고침 후 다시 시도해 주세요.'}};
 ['diamondCategory'].forEach(id=>$(id).addEventListener('click',()=>{main.classList.remove('master-mode');root.hidden=true;launch.setAttribute('aria-pressed','false')},true));
 })();
