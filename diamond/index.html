@@ -4638,7 +4638,7 @@ document.addEventListener('slayer-lobby-ready',enable);window.addEventListener('
  if(main.dataset.homeShellReady==='true')return;
  const root=document.documentElement;
  const intro=main.dataset.section==='lobby'&&!window.slggIsReload&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'&&!location.hash&&!root.classList.contains('quick-goal-mode')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(intro){window.scrollTo({top:0,behavior:'instant'});root.dataset.slggEntry='play';const greeting=by('slggEntryGreeting');greeting.hidden=false;setTimeout(()=>{greeting.hidden=true;root.dataset.slggEntryNav='true'},1750);setTimeout(()=>{delete root.dataset.slggEntry;delete root.dataset.slggEntryNav;delete main.dataset.homeMotion},2750)}
+ if(intro){window.scrollTo({top:0,behavior:'instant'});root.dataset.slggEntry='play';const greeting=by('slggEntryGreeting');greeting.hidden=false;setTimeout(()=>{greeting.hidden=true;root.dataset.slggEntryPhase='reveal';setTimeout(()=>{root.dataset.slggEntryNav='true'},300)},1750);setTimeout(()=>{delete root.dataset.slggEntry;delete root.dataset.slggEntryNav;delete root.dataset.slggEntryPhase;delete main.dataset.homeMotion},2900)}
  positionNav();main.dataset.homeShellReady='true';homeState();root.dataset.slggShellReady='true';
 }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',revealHomeShell,{once:true});else revealHomeShell();
 })();
@@ -4723,4 +4723,14 @@ html.quick-goal-mode #calculatorMain>#slggPlatformWelcome,html.quick-goal-mode #
 #slggEntryGreeting .slgg-entry-energy i{position:relative;display:block;width:100%;height:100%;border-radius:3px;background:linear-gradient(90deg,transparent,var(--mint) 75%,var(--e-text));box-shadow:0 0 8px var(--mint);transform-origin:left;animation:slggEnergyFillV8 1000ms cubic-bezier(.25,.6,.3,1) 450ms both}
 #slggEntryGreeting .slgg-entry-energy i:after{content:'';position:absolute;right:0;top:50%;width:6px;height:6px;border-radius:50%;transform:translate(50%,-50%);background:var(--e-text);box-shadow:0 0 10px 2px var(--mint)}
 #slggEntryGreeting p{font-size:clamp(12px,1.5vw,16px);font-weight:500;letter-spacing:0;color:var(--e-muted);margin:18px 0 0}
+</style><style id="slgg-entry-exclusive-v9">
+html[data-slgg-entry=play]:not([data-slgg-entry-phase=reveal]) body>:not(#slggEntryGreeting):not(script):not(style):not(link){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+html[data-slgg-entry=play]:not([data-slgg-entry-phase=reveal]) body>:not(#slggEntryGreeting):not(script):not(style):not(link) *{visibility:hidden!important;pointer-events:none!important}
+html[data-slgg-entry=play] #slggEntryGreeting:not([hidden]){z-index:2147483647!important;background:var(--e-base,#101522);visibility:visible!important}
+#slggEntryGreeting p{display:none!important}
+html[data-slgg-entry=play]:not([data-slgg-entry-phase=reveal]) body>header{animation:none!important}
+html[data-slgg-entry=play][data-slgg-entry-phase=reveal] body>header{animation:slggEntryFade 300ms ease-out both!important}
+html[data-slgg-entry=play]:not([data-slgg-entry-nav=true]) body>#slggPlatformNav{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+html[data-slgg-entry=play]:not([data-slgg-entry-phase=reveal]) #calculatorMain{opacity:0!important}
+html[data-slgg-entry=play][data-slgg-entry-phase=reveal]:not([data-slgg-entry-nav=true]) #calculatorMain{opacity:0!important;pointer-events:none!important}
 </style></body></html>
