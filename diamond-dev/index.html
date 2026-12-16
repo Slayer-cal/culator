@@ -3168,7 +3168,7 @@ window.animateSlayerContent=animateContent;window.animateSlayerWorkspace=()=>{le
 
 function section(name){get('lobbyManage').hidden=false;get('growthHub').hidden=true;main.dataset.section=name;main.dataset.introStep='5';main.classList.remove('lobby-intro');get('lobbySectionTitle').textContent=({calculator:'성장 도우미',stage:'스테이지 종합 정보'})[name]||'';tabs.forEach((id,i)=>get(id).setAttribute('aria-pressed',String(['calculator','stage'][i]===name)));refresh();requestAnimationFrame(()=>{if(main.dataset.section===name)animateContent(name)})}
 window.returnLobby=function(){get('growthHub').hidden=true;get('lobbyManage').hidden=false;showChooser();get('diamondCategory').click();main.classList.remove('journey-mode','master-mode','lobby-intro');get('masterExplorer').hidden=true;main.dataset.section='lobby';main.dataset.introStep='5';main.dataset.cinematic='done';tabs.forEach(id=>get(id).setAttribute('aria-pressed','false'));get('growthManagement').open=false;refresh();get('diamondCategory').focus({preventScroll:true});cascade([main.querySelector('.lobby-planner-title'),main.querySelector('.rookie-guide-heading'),main.querySelector('.rookie-guide-links'),get('lobbyGrowth'),...main.querySelectorAll('.main-category-tabs > button')],{delay:145,duration:400,maxDelay:1305,offset:12});fx(document.querySelector('body>footer'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:420,delay:1500,easing:'ease-out',fill:'backwards'},'slayer-footer-return');Array.from(main.querySelectorAll('.main-category-tabs > button')).forEach((button,i)=>fx(button.querySelector('svg'),[{opacity:0,transform:'scale(.72)'},{opacity:1,transform:'scale(1.1)',offset:.65},{opacity:1,transform:'none'}],{duration:490,delay:155*(i+1)+70,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'},'slayer-return-icon'))};
-get('diamondCategory').addEventListener('click',()=>{showChooser();section('calculator')});get('masterLaunch').addEventListener('click',()=>{showChooser();main.classList.remove('journey-mode');section('stage');main.classList.add('master-mode');get('masterExplorer').hidden=false;if(typeof window.slggRenderStage==='function')window.slggRenderStage()});
+get('diamondCategory').addEventListener('click',()=>{showChooser();section('calculator')});get('masterLaunch').addEventListener('click',()=>{showChooser();main.classList.remove('journey-mode');section('stage');main.classList.add('master-mode');get('masterExplorer').hidden=false;if(typeof window.slggRenderStage==='function')window.slggRenderStage();else get('mxbody').textContent='스테이지 모듈을 불러오지 못했습니다. 새로고침해 주세요.'});
 const hub=get('growthHub');let growthOrigin='lobby';
 const hubCards=[['road','성장 계획','목표와 우선순위 · 통합 비용'],['reverse','다이아 모으기','목표 기간과 일일 수급 설계'],['overview','성장 현황','현재 성장 단계와 공통 재화'],['history','성장 기록','지난 성장 여정 돌아보기']];
 get('ghCards').innerHTML=hubCards.map(([k,t,d])=>{let item=mCards.find(a=>a[0]===k)||pCards.find(a=>a[0]===k),b=document.createElement('div');b.innerHTML=cardMarkup(item);let icon=b.querySelector('.management-icon,.tabicon').outerHTML.replace('tabicon','management-icon');return '<button type="button" data-gh="'+k+'">'+icon+'<b>'+t+'</b><small>'+d+'</small></button>'}).join('');
@@ -3191,7 +3191,7 @@ function startLobbyIntro(){
  main.dataset.introStep='1';
  fx(greeting,[{opacity:0,transform:'translate(-50%,-50%) scale(.94)',filter:'blur(5px)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)',filter:'blur(0px)'}],{duration:560,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'},'slayer-intro');
  after(1320,()=>{main.dataset.cinematic='exit';fx(greeting,[{opacity:1,transform:'translate(-50%,-50%) scale(1)'},{opacity:0,transform:'translate(-50%,-50%) scale(1.04)'}],{duration:330,easing:'ease-in',fill:'forwards'},'slayer-intro')});
- after(1670,()=>{main.dataset.cinematic='reveal';main.dataset.introStep='2'});
+ after(1670,finish);
  after(2110,()=>{main.dataset.introStep='3'});
  after(2470,()=>{main.dataset.introStep='4'});
  after(2830,()=>{main.dataset.introStep='5'});
@@ -4331,7 +4331,7 @@ const toggle=document.createElement('button');toggle.type='button';toggle.classN
 function sync(){const section=main.dataset.section;for(const b of nav.querySelectorAll('button')){const e=entries.find(x=>x[0]===b.dataset.route);if(!e)continue;const on=e[0]==='home'?section==='lobby':section==='guideWorkspace'?e[0]===main.dataset.guideRoute:!!e[3]&&e[3]===section;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}}
 new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:['data-section','data-guide-route']});sync();
 function enable(){main.dataset.platform='ready'}
-if(main.dataset.cinematic==='done')enable();else{const ob=new MutationObserver(()=>{if(main.dataset.cinematic==='done'||!main.classList.contains('lobby-intro')){ob.disconnect();enable()}});ob.observe(main,{attributes:true,attributeFilter:['data-cinematic','class']});}
+document.addEventListener('slayer-lobby-ready',enable);enable();
 })();
 </script><style id="slgg-c-home-v1">
 #slggPlatformCommunity{display:none}
@@ -4426,4 +4426,33 @@ html:not(.quick-goal-mode) #calculatorMain[data-platform=ready] #lobbySectionTit
 #calculatorMain[data-platform=ready][data-section=stage] #mxbody{display:block!important;min-width:0;width:100%}
 #calculatorMain[data-platform=ready][data-section=stage] .mx-group-nav{min-width:0}
 #slggGuideWorkspace .c-guide-home[hidden],#questDialog.c-inline-quest #qtClose[hidden]{display:none!important}
+</style><style id="slgg-compact-cards-and-shell-v2">
+/* Only navigation card presentation and shared shell geometry. */
+#calculatorMain[data-platform=ready] :is(#slggPlatformQuick,#slggPlatformCommunity,#slggCHighlights){--cc-bg:color-mix(in srgb,var(--e-panel) 70%,var(--e-base));--cc-line:color-mix(in srgb,var(--e-edge) 65%,transparent)}
+#calculatorMain[data-platform=ready] #slggPlatformQuick .sp-quick-grid{gap:8px}
+#calculatorMain[data-platform=ready] #slggPlatformQuick button{display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:12px;row-gap:4px;min-height:84px;padding:13px 15px;border:1px solid var(--cc-line);border-radius:8px;background:var(--cc-bg);box-shadow:none}
+#slggPlatformQuick button>svg:not(.sp-chevron){grid-row:1/3;grid-column:1;width:26px;height:26px}
+#slggPlatformQuick button>.sp-label,#slggPlatformQuick button>small{grid-column:2;text-align:left;min-width:0}
+#calculatorMain[data-platform=ready] #slggCHighlights .c-highlight{min-height:90px;padding:14px!important;border-radius:8px;grid-template-columns:28px minmax(0,1fr);gap:6px 12px;background:color-mix(in srgb,var(--c-tone) 6%,var(--e-panel));border-color:color-mix(in srgb,var(--c-tone) 30%,var(--e-edge))}
+#slggCHighlights .c-go{grid-column:2;border:0;padding:0;font-size:11px}
+#slggCHighlights strong{font-size:16px}
+#calculatorMain[data-platform=ready] #slggPlatformCommunity .sp-community-grid article{min-height:126px;padding:15px;border-radius:8px;background:var(--cc-bg);border-color:var(--cc-line)}
+#slggPlatformCommunity .c-community-action{background:transparent;border:0;border-top:1px solid var(--cc-line);border-radius:0;text-align:left;padding:10px 0 0;min-height:32px}
+#calculatorMain[data-platform=ready][data-section=calculator][data-view=home] :is(#tabs,#specialCards){gap:8px!important}
+#calculatorMain[data-platform=ready][data-section=calculator][data-view=home] :is(#tabs,#specialCards)>button{display:grid!important;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;align-content:center;column-gap:12px;row-gap:4px;min-height:92px!important;padding:14px!important;text-align:left!important;border-radius:8px!important;border:1px solid color-mix(in srgb,var(--e-edge) 65%,transparent)!important;background:color-mix(in srgb,var(--e-panel) 70%,var(--e-base))!important;box-shadow:none!important}
+#calculatorMain[data-platform=ready][data-section=calculator][data-view=home] :is(#tabs,#specialCards)>button>.tabicon{grid-column:1;grid-row:1/3;display:grid;place-items:center;width:30px!important;height:30px!important;font-size:27px!important;margin:0!important;align-self:center;justify-self:center}
+#calculatorMain[data-platform=ready][data-section=calculator][data-view=home] :is(#tabs,#specialCards)>button>.tabicon svg{width:28px!important;height:28px!important}
+#calculatorMain[data-platform=ready][data-section=calculator][data-view=home] :is(#tabs,#specialCards)>button>.tab-label{grid-column:2;display:block!important;text-align:left!important;color:var(--e-text);font-size:14px!important;line-height:1.4;white-space:normal!important;margin:0!important}
+#calculatorMain[data-platform=ready][data-section=calculator][data-view=home] :is(#tabs,#specialCards)>button>.chooser-desc{grid-column:2;display:block!important;font-size:12px!important;line-height:1.5;text-align:left!important;margin:0!important;color:var(--e-muted)}
+#calculatorMain[data-platform=ready][data-section=calculator][data-view=home] :is(#tabs,#specialCards)>button>.construction-tag{grid-column:2;justify-self:start}
+#calculatorMain[data-platform=ready][data-section=calculator][data-view=home] :is(#tabs,#specialCards)>button:hover,#calculatorMain[data-platform=ready] #slggPlatformQuick button:hover{border-color:var(--mint)!important;background:var(--e-field)!important}
+#slggPlatformNav .sp-heading{padding-left:12px;letter-spacing:.02em}
+#slggPlatformNav button[data-route]{padding-inline:12px;gap:12px}
+@media(min-width:801px){html:not(.quick-goal-mode) body:has(> #calculatorMain[data-platform=ready])>header>.wrap.top{width:calc(100% - 32px)!important;max-width:1280px!important;padding-inline:12px!important}html:not(.quick-goal-mode) #calculatorMain[data-platform=ready]>#slggPlatformNav{display:flex!important;visibility:visible!important;opacity:1!important}#calculatorMain[data-platform=ready].c-nav-collapsed #slggPlatformNav button[data-route]{padding-inline:9px}}
+@media(max-width:800px){html:not(.quick-goal-mode) #calculatorMain[data-platform=ready]>#slggPlatformNav{display:grid!important;visibility:visible!important;opacity:1!important}#calculatorMain[data-platform=ready] #slggPlatformQuick button{min-height:74px;grid-template-columns:1fr;grid-template-rows:auto auto;justify-items:center;gap:4px;padding:9px 4px}#slggPlatformQuick button>svg:not(.sp-chevron){grid-column:1;grid-row:1;width:24px;height:24px}#slggPlatformQuick button>.sp-label{grid-column:1;text-align:center;font-size:12px}#slggPlatformQuick button>small{display:none}#calculatorMain[data-platform=ready] #slggCHighlights .c-highlight{padding:10px!important;grid-template-columns:22px minmax(0,1fr);min-height:94px;gap:5px}#slggCHighlights strong{font-size:13px}#slggCHighlights .c-go{grid-column:2;font-size:10px}#calculatorMain[data-platform=ready][data-section=calculator][data-view=home] :is(#tabs,#specialCards){grid-template-columns:repeat(2,minmax(0,1fr))!important}#calculatorMain[data-platform=ready][data-section=calculator][data-view=home] :is(#tabs,#specialCards)>button{min-height:88px!important;padding:10px!important;grid-template-columns:24px minmax(0,1fr);column-gap:8px}#calculatorMain[data-platform=ready][data-section=calculator][data-view=home] :is(#tabs,#specialCards)>button>.tabicon{width:24px!important;height:24px!important}}
+html.slgg-intro-active #calculatorMain[data-platform=ready][data-section=lobby]>.chooser-heading{display:block!important}
+html.slgg-intro-active #calculatorMain[data-platform=ready][data-section=lobby]>:is(#slggPlatformNav,#slggPlatformWelcome,#slggCHighlights,#slggPlatformQuick,#slggPlatformCommunity){visibility:hidden!important;pointer-events:none!important}
+html:not(.quick-goal-mode) #calculatorMain[data-platform=ready][data-section=stage]{display:block!important}
+#calculatorMain[data-platform=ready][data-section=stage] #masterExplorer .mx-group-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#calculatorMain[data-platform=ready][data-section=stage] #masterExplorer .mx-group-nav button{min-width:0;min-height:70px}
 </style></body></html>
