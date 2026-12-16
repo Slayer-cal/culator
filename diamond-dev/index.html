@@ -4240,4 +4240,74 @@ addEventListener("storage",e=>{if(e.key===dataKey&&e.newValue)try{set(JSON.parse
 @keyframes slggGuildPulse{50%{box-shadow:0 0 22px #7999ff80}}
 @media(max-width:600px){#calculatorMain[data-section=lobby] #seasonDeckNotice{padding:9px!important;gap:7px!important}#calculatorMain[data-section=lobby] #seasonDeckTitle{font-size:13px!important}#calculatorMain[data-section=lobby] #seasonDeckNotice p{display:none}#calculatorMain[data-section=lobby] #seasonDeckNotice .season-deck-cta{padding:7px!important;font-size:11px!important}#calculatorMain[data-section=lobby] .rookie-guide-links{gap:7px!important}#calculatorMain[data-section=lobby] .rookie-guide-links>a{min-height:84px!important;padding:10px!important;gap:6px!important}#calculatorMain[data-section=lobby] .rookie-guide-links>a strong{font-size:15px!important}#calculatorMain[data-section=lobby] .rookie-guide-links>a small{font-size:11px!important}#calculatorMain[data-section=lobby] .rookie-guide-links>a .rookie-book{width:23px;height:23px}#calculatorMain[data-section=lobby] .rookie-guide-links>a .rookie-arrow{display:none}}
 @media(prefers-reduced-motion:reduce){#calculatorMain[data-section=lobby] #slggGuildRecruit{animation:none!important}}
-</style><script src="../guild-board/popup.js?v=20261216-final9"></script></body></html>
+</style><style id="slgg-dev-platform-shell">
+/* Developer-only shell. Keep original service controls and workspace routing intact. */
+#slggPlatformNav,#slggPlatformWelcome,#slggPlatformQuick{display:none}
+html:not(.quick-goal-mode) body:has(> #calculatorMain[data-platform="ready"]){--slgg-shell-width:1280px;--slgg-header-inset:20px}
+html:not(.quick-goal-mode) #calculatorMain[data-platform="ready"]{position:relative;box-sizing:border-box;max-width:1280px!important;width:calc(100% - 32px)!important;margin:0 auto!important;padding-left:244px!important;min-height:calc(100dvh - 90px);padding-top:24px!important}
+#calculatorMain[data-platform="ready"]>#slggPlatformNav{display:flex;position:absolute;top:24px;left:0;width:220px;flex-direction:column;gap:5px;padding:4px 14px 20px 0;border-right:1px solid var(--e-edge);box-sizing:border-box;min-height:calc(100dvh - 120px);text-align:left;z-index:2}
+#slggPlatformNav .sp-heading{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--e-muted);padding:16px 12px 5px;margin:0}
+#slggPlatformNav button,#slggPlatformQuick button{display:flex;align-items:center;gap:12px;text-align:left;min-width:0;width:100%;min-height:44px;margin:0;padding:9px 12px;box-sizing:border-box;border:1px solid transparent;border-radius:8px;background:transparent;box-shadow:none;color:var(--e-text);font-size:14px;font-weight:650;line-height:1.4;cursor:pointer;transform:none;animation:none}
+#slggPlatformNav button svg,#slggPlatformQuick button svg{width:23px;height:23px;flex:none;color:var(--mint)}
+#slggPlatformNav button:hover,#slggPlatformQuick button:hover{background:var(--e-field)}
+#slggPlatformNav button[aria-current=page]{background:var(--mint-tint);border-color:color-mix(in srgb,var(--mint) 35%,transparent);color:var(--mint)}
+#slggPlatformNav button:focus-visible,#slggPlatformQuick button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+#slggPlatformNav .sp-foot{border-top:1px solid var(--e-edge);margin-top:16px;padding:12px;color:var(--e-muted);font-size:11px;line-height:1.6}
+#calculatorMain[data-platform="ready"][data-section=lobby]{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:16px!important}
+#calculatorMain[data-platform="ready"][data-section=lobby]>#slggPlatformWelcome{display:block;order:-10;margin:0;padding:4px 0 12px;border-bottom:1px solid var(--e-edge);text-align:left}
+#slggPlatformWelcome h2{font-size:clamp(23px,3vw,32px);font-weight:800;color:var(--e-text);margin:0 0 6px;line-height:1.3;letter-spacing:-.035em}
+#slggPlatformWelcome p{margin:0;color:var(--e-muted);font-size:14px;line-height:1.6}
+#calculatorMain[data-platform="ready"][data-section=lobby] .lobby-planner-title,#calculatorMain[data-platform="ready"][data-section=lobby]>.chooser-heading,#calculatorMain[data-platform="ready"][data-section=lobby]>.lobby-menu-label,#calculatorMain[data-platform="ready"][data-section=lobby]>.main-category-tabs{display:none!important}
+#calculatorMain[data-platform="ready"][data-section=lobby] #rookieGuides{order:-7;display:block!important;width:100%!important;opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important}
+#calculatorMain[data-platform="ready"][data-section=lobby] #seasonDeckNotice{margin:0 0 18px!important}
+#calculatorMain[data-platform="ready"][data-section=lobby] .rookie-guide-heading{display:none!important}
+#calculatorMain[data-platform="ready"][data-section=lobby] .rookie-guide-links{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;border-block:1px solid var(--e-edge)}
+#calculatorMain[data-platform="ready"][data-section=lobby] .rookie-guide-links>a:is(.rookie-primary,#slggGuildRecruit){min-height:64px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;animation:none!important;padding:11px 10px!important}
+#calculatorMain[data-platform="ready"][data-section=lobby] .rookie-guide-links>a:first-child{border-right:1px solid var(--e-edge)!important}
+#calculatorMain[data-platform="ready"][data-section=lobby] .rookie-guide-links>a strong{font-size:16px!important}
+#calculatorMain[data-platform="ready"][data-section=lobby] #lobbyGrowth{order:-6;width:100%!important;margin:0!important;box-sizing:border-box;opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important}
+#calculatorMain[data-platform="ready"][data-section=lobby]>#slggPlatformQuick{display:block;order:-5;border-top:1px solid var(--e-edge);padding-top:16px}
+#slggPlatformQuick h3{font-size:16px;color:var(--e-text);margin:0 0 9px;text-align:left}
+#slggPlatformQuick .sp-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+#slggPlatformQuick button{border-bottom:1px solid var(--e-edge);border-radius:0;min-height:54px}
+#slggPlatformQuick button .sp-label{flex:1;min-width:0}
+#slggPlatformQuick button .sp-chevron{width:15px;height:15px;color:var(--e-muted)}
+html.quick-goal-mode #slggPlatformNav,html.quick-goal-mode #slggPlatformWelcome,html.quick-goal-mode #slggPlatformQuick{display:none!important}
+@media(max-width:800px){
+html:not(.quick-goal-mode) #calculatorMain[data-platform="ready"]{width:calc(100% - 20px)!important;padding:16px 0 88px!important;min-height:calc(100dvh - 72px)}
+#calculatorMain[data-platform="ready"]>#slggPlatformNav{position:fixed;top:auto;bottom:0;left:0;width:100%;min-height:0;max-height:calc(100dvh - 70px);overflow:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:5px 4px calc(5px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--e-edge);background:var(--e-panel);z-index:50;box-shadow:0 -3px 18px #0002}
+#slggPlatformNav .sp-heading,#slggPlatformNav .sp-foot,#slggPlatformNav button[data-mobile-hide]{display:none}
+#slggPlatformNav button{min-height:52px;flex-direction:column;justify-content:center;gap:4px;padding:4px 1px;font-size:10px;white-space:normal;text-align:center;border-radius:6px}
+#slggPlatformNav button svg{width:21px;height:21px}
+#slggPlatformNav button[aria-current=page]{border-color:transparent}
+#calculatorMain[data-platform="ready"][data-section=lobby]{gap:12px!important}
+#calculatorMain[data-platform="ready"][data-section=lobby] #slggPlatformWelcome{padding:0 0 8px}
+#slggPlatformWelcome p{font-size:12px}
+#calculatorMain[data-platform="ready"][data-section=lobby] .rookie-guide-links>a:is(.rookie-primary,#slggGuildRecruit){min-height:58px!important;padding:8px 5px!important}
+#calculatorMain[data-platform="ready"][data-section=lobby] .rookie-guide-links>a strong{font-size:14px!important}
+#calculatorMain[data-platform="ready"][data-section=lobby] .rookie-guide-links>a small{font-size:10px!important}
+#slggPlatformQuick .sp-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}
+#slggPlatformQuick button{font-size:12px;gap:8px;padding:8px 4px;min-height:48px}
+#slggPlatformQuick button svg{width:21px;height:21px}
+}
+</style><script src="../guild-board/popup.js?v=20261216-final9"></script><script id="slgg-dev-platform-shell-js">
+(()=>{'use strict';
+const main=document.getElementById('calculatorMain');if(!main)return;
+const by=id=>document.getElementById(id);
+const entries=[['home','홈','M3 11 12 3l9 8v10h-6v-7H9v7H3z',null],['diamondCategory','성장 도우미','M4 8l4-5h8l4 5-8 13z M4 8h16M8 3l4 18 4-18','calculator'],['masterLaunch','스테이지','M2 20 9 7l5 8 3-5 5 10z M9 7V2h8l-2 3h-6','stage'],['questLaunch','숙제 관리','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 6v6l4 2',null],['settingGuideLaunch','세팅 가이드','M4 7h16M4 17h16M9 4v6M15 14v6','settingsGuide'],['deckLabLaunch','덱 연구소','M12 3 22 8 12 13 2 8z M2 12l10 5 10-5M2 16l10 5 10-5',null],['rookie','초보자 가이드','M12 5c-3-2-6-2-10-1v16c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1z M12 5v16',null],['slggGuildRecruit','길드 모집','M12 3l9 4v5c0 5-4 8-9 10-5-2-9-5-9-10V7z M12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z M7 18c0-5 10-5 10 0',null],['lobbyGrowthOpen','나의 성장 관리','M3 4v17h18 M6 15l5-5 4 3 6-8 M16 5h5v5','growth']];
+const icon=(path)=>{const ns='http://www.w3.org/2000/svg',v=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');v.setAttribute('viewBox','0 0 24 24');v.setAttribute('fill','none');v.setAttribute('stroke','currentColor');v.setAttribute('stroke-width','1.65');v.setAttribute('stroke-linecap','round');v.setAttribute('stroke-linejoin','round');v.setAttribute('aria-hidden','true');p.setAttribute('d',path);v.append(p);return v};
+function invoke(id){if(id==='home'){if(main.dataset.section!=='lobby')window.returnLobby?.();window.scrollTo({top:0,behavior:'instant'});return}const el=id==='rookie'?document.querySelector('#rookieGuides .rookie-primary'):by(id);if(el)el.click()}
+function menuButton(e,quick=false){const [id,label,path]=e,b=document.createElement('button'),t=document.createElement('span');b.type='button';b.dataset.route=id;t.textContent=label;t.className='sp-label';b.append(icon(path),t);if(quick){const c=icon('m9 5 7 7-7 7');c.classList.add('sp-chevron');b.append(c)}b.addEventListener('click',()=>invoke(id));return b}
+const nav=document.createElement('nav');nav.id='slggPlatformNav';nav.setAttribute('aria-label','SLGG 전체 메뉴');const mobile=new Set(['home','diamondCategory','masterLaunch','questLaunch','deckLabLaunch']);
+function heading(t){const h=document.createElement('div');h.className='sp-heading';h.textContent=t;nav.append(h)}
+for(const [i,e] of entries.entries()){if(i===1)heading('성장 도구');if(i===6)heading('가이드 · 커뮤니티');if(i===8)heading('내 성장');const b=menuButton(e);if(!mobile.has(e[0]))b.dataset.mobileHide='1';nav.append(b)}
+const foot=document.createElement('div');foot.className='sp-foot';foot.textContent='SLGG · 개발자 레이아웃';nav.append(foot);
+const welcome=document.createElement('section');welcome.id='slggPlatformWelcome';welcome.innerHTML='<h2>슬레이어님의 성장 플래너</h2><p>성장 계산, 스테이지 정보, 공략과 길드 모집을 한곳에서 확인하세요.</p>';
+const quick=document.createElement('section');quick.id='slggPlatformQuick';const h=document.createElement('h3');h.textContent='빠른 실행';const list=document.createElement('div');list.className='sp-quick-grid';for(const e of entries.slice(1,6))list.append(menuButton(e,true));quick.append(h,list);
+main.append(nav,welcome,quick);
+function sync(){const section=main.dataset.section;for(const b of nav.querySelectorAll('button')){const e=entries.find(x=>x[0]===b.dataset.route),on=e[0]==='home'?section==='lobby':!!e[3]&&e[3]===section;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}}
+new MutationObserver(sync).observe(main,{attributes:true,attributeFilter:['data-section']});sync();
+function enable(){main.dataset.platform='ready';const toggle=by('lgToggle');if(main.dataset.section==='lobby'&&toggle?.getAttribute('aria-expanded')==='false')toggle.click()}
+if(main.dataset.cinematic==='done')enable();else{const ob=new MutationObserver(()=>{if(main.dataset.cinematic==='done'||!main.classList.contains('lobby-intro')){ob.disconnect();enable()}});ob.observe(main,{attributes:true,attributeFilter:['data-cinematic','class']});}
+})();
+</script></body></html>
