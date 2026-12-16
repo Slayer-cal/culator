@@ -64,3 +64,33 @@ html[data-slgg-entry-phase=body] #calculatorMain>#slggHomeFAQ{animation:slggEntr
 #slggHomeFAQ .faq-fold{min-height:40px!important;padding:8px 14px!important}
 #slggHomeFAQ .faq-all,#slggHomeFAQ .faq-guide{display:flex;justify-content:center;align-items:center;line-height:1.35;min-height:40px}
 @media(max-width:600px){#slggHomeFAQ .faq-tabs>button{min-height:44px!important;font-size:14px!important;padding:8px 12px!important}#slggHomeFAQ .faq-tabs{gap:6px!important}#slggHomeFAQ .faq-list>details>summary{min-height:44px!important;font-size:14px!important;padding:9px 10px!important;column-gap:8px!important}#slggHomeFAQ .faq-fold{min-height:40px!important;padding:7px 9px!important}}
+
+/* FAQ v6: readable static questions and answer-specific visual hierarchy. */
+#slggHomeFAQ{--faq-q:#edc875;--faq-a:#a9e0cb;--faq-danger:#ff9da6;--faq-q-text:color-mix(in srgb,#a36a14 65%,var(--faq-ink));--faq-a-text:color-mix(in srgb,#248365 65%,var(--faq-ink))}
+#slggHomeFAQ .faq-meta{font-size:16px!important;font-weight:850!important;margin:8px 0 3px!important}
+#slggHomeFAQ .faq-list{gap:9px!important}
+#slggHomeFAQ .faq-card{border:1px solid var(--faq-edge);border-radius:9px;background:var(--faq-field);overflow:hidden;min-width:0;margin:0!important;padding:0!important;box-shadow:none!important}
+#slggHomeFAQ .faq-question{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start;gap:10px;padding:11px 13px;color:var(--faq-ink);background:color-mix(in srgb,#d5a64e 14%,var(--faq-field));font-size:16px;line-height:1.5;font-weight:800;overflow-wrap:anywhere}
+#slggHomeFAQ .faq-question>b,#slggHomeFAQ .faq-card .faq-answer>b{display:grid;place-items:center;width:26px;min-height:26px;box-sizing:border-box;border-radius:5px;font-size:13px;font-weight:900;padding:2px;line-height:1.2;background:var(--faq-q);color:#30220b}
+#slggHomeFAQ .faq-card .faq-answer{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start;gap:10px;border-top:1px solid var(--faq-edge);background:color-mix(in srgb,#388f75 7%,var(--faq-panel));padding:12px 13px!important;color:var(--faq-ink);font-size:15px;line-height:1.65;font-weight:500}
+#slggHomeFAQ .faq-card .faq-answer>b{background:var(--faq-a);color:#123b2d}
+#slggHomeFAQ .faq-content{display:grid;gap:5px;min-width:0}
+#slggHomeFAQ .faq-key{font-size:clamp(17px,2vw,20px);font-weight:850;line-height:1.45;color:var(--faq-ink)}
+#slggHomeFAQ .faq-explanation{font-size:14px;line-height:1.6;color:var(--faq-ink);opacity:.9}
+#slggHomeFAQ .faq-plain{font-size:15px;line-height:1.65;font-weight:600;color:var(--faq-ink)}
+#slggHomeFAQ .faq-ratio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:480px}
+#slggHomeFAQ .faq-ratio>div{display:grid;gap:3px;place-items:center;border:1px solid #388f7580;background:color-mix(in srgb,#388f75 17%,var(--faq-panel));border-radius:7px;padding:7px 3px;text-align:center}
+#slggHomeFAQ .faq-ratio span{font-size:13px;font-weight:650;color:var(--faq-ink)}
+#slggHomeFAQ .faq-ratio strong{font-size:25px;font-weight:900;line-height:1.2;color:var(--faq-ink);font-variant-numeric:tabular-nums}
+#slggHomeFAQ .faq-sequence{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#slggHomeFAQ .faq-step{display:inline-flex;align-items:center;min-height:30px;border:1px solid #388f7580;border-radius:6px;padding:3px 9px;background:color-mix(in srgb,#388f75 16%,var(--faq-panel));color:var(--faq-ink);font-size:15px;font-weight:800}
+#slggHomeFAQ .faq-step-arrow{font-size:16px;font-weight:800;color:var(--faq-ink);opacity:.75}
+#slggHomeFAQ .faq-card.faq-warning{border-color:#c85c65;border-left-width:3px}
+#slggHomeFAQ .faq-card.faq-warning .faq-question{background:color-mix(in srgb,#b52c38 13%,var(--faq-field))}
+#slggHomeFAQ .faq-card.faq-warning .faq-question>b,#slggHomeFAQ .faq-card.faq-warning .faq-answer>b{background:#b52c38;color:#fff}
+#slggHomeFAQ .faq-card.faq-warning .faq-answer{background:color-mix(in srgb,#b52c38 8%,var(--faq-panel));border-top-color:#b52c3860}
+#slggHomeFAQ .faq-card.faq-warning .faq-key{color:var(--faq-ink);border-left:3px solid #d95865;padding-left:8px}
+#slggHomeFAQ .faq-card .faq-spirit{gap:5px;align-items:center}
+#slggHomeFAQ .faq-card .faq-spirit>span{background:var(--faq-field);font-size:13px;font-weight:750;min-width:48px}
+#slggHomeFAQ .faq-card .faq-coupons button{font-size:14px;font-weight:800;min-height:36px}
+@media(max-width:600px){#slggHomeFAQ .faq-question{font-size:15px;padding:9px 10px;gap:8px}#slggHomeFAQ .faq-card .faq-answer{padding:10px!important;gap:8px}#slggHomeFAQ .faq-key{font-size:17px}#slggHomeFAQ .faq-ratio strong{font-size:23px}#slggHomeFAQ .faq-ratio span{font-size:12px}#slggHomeFAQ .faq-step{font-size:13px;padding:3px 7px}}
