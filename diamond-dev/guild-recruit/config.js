@@ -1,2 +1,2 @@
 // Set the deployed Worker URL and public Turnstile site key after provisioning. Never put secrets here.
-window.SLGG_GUILD_CONFIG = {api: '', siteKey: ''};
+window.SLGG_GUILD_CONFIG = {api: '', siteKey: '0x4AAAAAAGyBFgK_VcJBb9dT'};
