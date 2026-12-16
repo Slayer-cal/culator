@@ -51,3 +51,16 @@ html[data-slgg-entry-phase=body] #calculatorMain>#slggHomeFAQ{animation:slggEntr
 #slggHomeFAQ .faq-list>details.faq-warning>summary{background:color-mix(in srgb,#b52c38 10%,var(--faq-field))}
 #slggHomeFAQ .faq-list>details.faq-warning>summary>b,#slggHomeFAQ .faq-warning .faq-answer>b{background:#b52c38;color:#fff}
 #slggHomeFAQ .faq-list>details.faq-warning>.faq-answer{background:color-mix(in srgb,#b52c38 8%,var(--faq-panel));border-top-color:color-mix(in srgb,#b52c38 40%,var(--faq-edge))}
+
+/* FAQ v5: readable tabs and consistent centered chevrons. */
+#slggHomeFAQ .faq-tabs{gap:7px!important;align-items:center!important}
+#slggHomeFAQ .faq-tabs>button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;padding:8px 13px!important;font-size:14px!important;line-height:1.35!important;font-weight:650!important;box-sizing:border-box;text-align:center}
+#slggHomeFAQ .faq-tabs>button[aria-pressed=true]{font-weight:850!important}
+#slggHomeFAQ .faq-list>details>summary{display:grid!important;grid-template-columns:24px minmax(0,1fr) 18px!important;align-items:center!important;column-gap:10px!important;min-height:42px!important;padding:9px 12px!important}
+#slggHomeFAQ .faq-list>details>summary::after{content:""!important;position:static!important;display:block!important;justify-self:center!important;align-self:center!important;width:9px!important;height:9px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;border:0!important;border-right:2px solid currentColor!important;border-bottom:2px solid currentColor!important;transform:translateY(-2px) rotate(45deg)!important;transform-origin:center!important;background:transparent!important}
+#slggHomeFAQ .faq-list>details[open]>summary::after{transform:translateY(2px) rotate(225deg)!important}
+#slggHomeFAQ .faq-list>details>summary::before{content:none!important}
+#slggHomeFAQ .faq-list>details>summary>span{min-width:0}
+#slggHomeFAQ .faq-fold{min-height:40px!important;padding:8px 14px!important}
+#slggHomeFAQ .faq-all,#slggHomeFAQ .faq-guide{display:flex;justify-content:center;align-items:center;line-height:1.35;min-height:40px}
+@media(max-width:600px){#slggHomeFAQ .faq-tabs>button{min-height:44px!important;font-size:14px!important;padding:8px 12px!important}#slggHomeFAQ .faq-tabs{gap:6px!important}#slggHomeFAQ .faq-list>details>summary{min-height:44px!important;font-size:14px!important;padding:9px 10px!important;column-gap:8px!important}#slggHomeFAQ .faq-fold{min-height:40px!important;padding:7px 9px!important}}
