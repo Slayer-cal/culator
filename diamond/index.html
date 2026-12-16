@@ -4649,6 +4649,7 @@ document.addEventListener('slayer-lobby-ready',enable);window.addEventListener('
   const finish=()=>{observer.disconnect();greeting.hidden=true;root.dataset.slggEntryPhase='reveal';for(const [el,v] of locked){el.style.setProperty('visibility',v.visibility,v.vp);el.style.setProperty('opacity',v.opacity,v.op);el.inert=v.inert;}positionNav();setTimeout(()=>{delete root.dataset.slggEntryPhase;delete main.dataset.homeMotion},1000);};
   setTimeout(finish,1750);
  }
+ if(!intro&&main.dataset.section==='lobby'&&!root.classList.contains('quick-goal-mode')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){root.dataset.slggEntryPhase='reveal';setTimeout(()=>{delete root.dataset.slggEntryPhase;delete main.dataset.homeMotion},1000);}
  positionNav();main.dataset.homeShellReady='true';homeState();root.dataset.slggShellReady='true';
 }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',revealHomeShell,{once:true});else revealHomeShell();
 })();
