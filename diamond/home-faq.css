@@ -94,3 +94,11 @@ html[data-slgg-entry-phase=body] #calculatorMain>#slggHomeFAQ{animation:slggEntr
 #slggHomeFAQ .faq-card .faq-spirit>span{background:var(--faq-field);font-size:13px;font-weight:750;min-width:48px}
 #slggHomeFAQ .faq-card .faq-coupons button{font-size:14px;font-weight:800;min-height:36px}
 @media(max-width:600px){#slggHomeFAQ .faq-question{font-size:15px;padding:9px 10px;gap:8px}#slggHomeFAQ .faq-card .faq-answer{padding:10px!important;gap:8px}#slggHomeFAQ .faq-key{font-size:17px}#slggHomeFAQ .faq-ratio strong{font-size:23px}#slggHomeFAQ .faq-ratio span{font-size:12px}#slggHomeFAQ .faq-step{font-size:13px;padding:3px 7px}}
+
+/* FAQ v7: keep Korean warning labels intact and prioritize the introductory message. */
+#slggHomeFAQ .faq-card.faq-warning .faq-answer{grid-template-columns:38px minmax(0,1fr);align-items:start}
+#slggHomeFAQ .faq-card .faq-answer>b.faq-warning-label{width:38px!important;min-width:38px!important;max-width:none!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;line-height:1.3!important;padding:3px 5px!important;min-height:26px;align-self:start}
+#slggHomeFAQ .faq-intro{justify-content:flex-start!important;align-items:center!important}
+#slggHomeFAQ .faq-intro>strong{order:0;flex:0 0 auto}
+#slggHomeFAQ .faq-intro>.faq-count{order:1;white-space:nowrap}
+@media(max-width:600px){#slggHomeFAQ .faq-card.faq-warning .faq-answer{grid-template-columns:36px minmax(0,1fr)}#slggHomeFAQ .faq-card .faq-answer>b.faq-warning-label{width:36px!important;min-width:36px!important}}
