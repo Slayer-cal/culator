@@ -4638,7 +4638,17 @@ document.addEventListener('slayer-lobby-ready',enable);window.addEventListener('
  if(main.dataset.homeShellReady==='true')return;
  const root=document.documentElement;
  const intro=main.dataset.section==='lobby'&&!window.slggIsReload&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'&&!location.hash&&!root.classList.contains('quick-goal-mode')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(intro){window.scrollTo({top:0,behavior:'instant'});root.dataset.slggEntry='play';const greeting=by('slggEntryGreeting');greeting.hidden=false;setTimeout(()=>{greeting.hidden=true;root.dataset.slggEntryPhase='reveal';setTimeout(()=>{root.dataset.slggEntryNav='true'},300)},1750);setTimeout(()=>{delete root.dataset.slggEntry;delete root.dataset.slggEntryNav;delete root.dataset.slggEntryPhase;delete main.dataset.homeMotion},2900)}
+ if(intro){
+  window.scrollTo({top:0,behavior:'instant'});
+  const greeting=by('slggEntryGreeting');
+  root.dataset.slggEntryPhase='greeting';
+  greeting.hidden=false;
+  const locked=new Map();
+  const isolate=()=>{for(const el of document.body.children){if(el===greeting||/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(el.tagName)||locked.has(el))continue;locked.set(el,{visibility:el.style.getPropertyValue('visibility'),vp:el.style.getPropertyPriority('visibility'),opacity:el.style.getPropertyValue('opacity'),op:el.style.getPropertyPriority('opacity'),inert:el.inert});el.style.setProperty('visibility','hidden','important');el.style.setProperty('opacity','0','important');el.inert=true;}};
+  isolate();const observer=new MutationObserver(isolate);observer.observe(document.body,{childList:true});
+  const finish=()=>{observer.disconnect();greeting.hidden=true;root.dataset.slggEntryPhase='reveal';for(const [el,v] of locked){el.style.setProperty('visibility',v.visibility,v.vp);el.style.setProperty('opacity',v.opacity,v.op);el.inert=v.inert;}positionNav();setTimeout(()=>{delete root.dataset.slggEntryPhase;delete main.dataset.homeMotion},1000);};
+  setTimeout(finish,1750);
+ }
  positionNav();main.dataset.homeShellReady='true';homeState();root.dataset.slggShellReady='true';
 }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',revealHomeShell,{once:true});else revealHomeShell();
 })();
@@ -4692,45 +4702,25 @@ body>footer{display:none!important}
 #calculatorMain[data-platform=ready][data-section=lobby][data-home-shell-ready=true]>#slggPlatformCommunity{display:block!important;order:-4}
 html.quick-goal-mode #calculatorMain>#slggPlatformWelcome,html.quick-goal-mode #calculatorMain>#slggCHighlights,html.quick-goal-mode #calculatorMain>#slggPlatformCommunity{display:none!important}
 #slggPlatformNav .sp-foot small{font-size:10px;line-height:1.5}
-</style><style id="slgg-home-css-sequence-v7">
+</style><style id="slgg-entry-sequence-v10">
 #slggEntryGreeting[hidden]{display:none!important}
 #slggEntryGreeting{display:none}
-#calculatorMain[data-section=lobby]:not([data-home-shell-ready=true])>:is(#slggPlatformWelcome,#slggCHighlights,#slggPlatformCommunity){opacity:0!important;visibility:hidden!important}
-#calculatorMain[data-section=lobby][data-home-shell-ready=true]>#slggPlatformWelcome{display:block!important;order:-10;visibility:visible!important}
-#calculatorMain[data-section=lobby][data-home-shell-ready=true]>#slggCHighlights{order:-7}
-#calculatorMain[data-section=lobby][data-home-shell-ready=true]>#slggPlatformCommunity{order:-4}
-@keyframes slggEntryFade{from{opacity:0}to{opacity:1}}
-@keyframes slggEntryUp{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes slggCenterGreeting{0%{opacity:0;transform:translate3d(0,8px,0)}20%,78%{opacity:1;transform:translate3d(0,0,0)}100%{opacity:0;transform:translate3d(0,-8px,0)}}
-@keyframes slggEnergyFillV8{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-#calculatorMain[data-section=lobby][data-home-shell-ready=true][data-home-motion=play]>#slggPlatformWelcome{animation:slggEntryFade 400ms ease-out both!important}
-#calculatorMain[data-section=lobby][data-home-shell-ready=true][data-home-motion=play]>#slggCHighlights{animation:slggEntryUp 500ms ease-out 180ms both!important}
-#calculatorMain[data-section=lobby][data-home-shell-ready=true][data-home-motion=play]>#slggPlatformCommunity{animation:slggEntryUp 550ms ease-out 360ms both!important}
-html[data-slgg-entry=play][data-slgg-shell-ready=true] body>header{animation:slggEntryFade 300ms ease-out both!important}
-html[data-slgg-entry=play][data-slgg-shell-ready=true] #slggEntryGreeting:not([hidden]){display:grid;place-items:center;position:fixed;inset:0;z-index:40;pointer-events:none;color:var(--e-text);font-size:clamp(26px,4.8vw,54px);font-weight:850;letter-spacing:-.055em;text-align:center;padding:24px;animation:slggCenterGreeting 1550ms ease-in-out 200ms both}
-html[data-slgg-entry=play][data-slgg-shell-ready=true]:not([data-slgg-entry-nav=true]) body>#slggPlatformNav{visibility:hidden!important}
-html[data-slgg-entry=play][data-slgg-shell-ready=true][data-slgg-entry-nav=true] body>#slggPlatformNav{visibility:visible!important}
-html[data-slgg-entry=play] #calculatorMain[data-section=lobby][data-home-motion=play]>#slggPlatformWelcome{animation:slggEntryFade 400ms ease-out 1750ms both!important}
-html[data-slgg-entry=play] #calculatorMain[data-section=lobby][data-home-motion=play]>#slggCHighlights{animation:slggEntryUp 500ms ease-out 1950ms both!important}
-html[data-slgg-entry=play] #calculatorMain[data-section=lobby][data-home-motion=play]>#slggPlatformCommunity{animation:slggEntryUp 550ms ease-out 2150ms both!important}
-@media(prefers-reduced-motion:reduce){#calculatorMain[data-section=lobby][data-home-motion=play]>:is(#slggPlatformWelcome,#slggCHighlights,#slggPlatformCommunity){animation:none!important}}
-html.quick-goal-mode #calculatorMain>#slggPlatformWelcome,html.quick-goal-mode #calculatorMain>#slggCHighlights,html.quick-goal-mode #calculatorMain>#slggPlatformCommunity{display:none!important}
-</style><style id="slgg-entry-identity-v8">
-#slggEntryGreeting .slgg-entry-inner{display:flex;flex-direction:column;align-items:center;max-width:100%;width:min(900px,100%)}
+html[data-slgg-entry-phase=greeting] #slggEntryGreeting:not([hidden]){display:grid!important;position:fixed;inset:0;box-sizing:border-box;place-items:center;z-index:2147483647!important;background:var(--e-base,#101522);color:var(--e-text);font-size:clamp(26px,4.8vw,54px);font-weight:850;letter-spacing:-.055em;text-align:center;padding:24px;pointer-events:auto;visibility:visible!important;opacity:1!important}
+#slggEntryGreeting .slgg-entry-inner{display:flex;flex-direction:column;align-items:center;width:min(900px,100%);animation:slggCenterGreeting 1550ms ease-in-out 200ms both}
 #slggEntryGreeting .slgg-entry-title{line-height:1.35;word-break:keep-all;text-shadow:0 0 24px color-mix(in srgb,var(--mint) 20%,transparent)}
 #slggEntryGreeting .slgg-entry-title span{color:var(--mint)}
 #slggEntryGreeting .slgg-entry-energy{position:relative;width:min(200px,60%);height:2px;border-radius:3px;background:color-mix(in srgb,var(--mint) 20%,transparent);margin-top:24px}
-#slggEntryGreeting .slgg-entry-energy i{position:relative;display:block;width:100%;height:100%;border-radius:3px;background:linear-gradient(90deg,transparent,var(--mint) 75%,var(--e-text));box-shadow:0 0 8px var(--mint);transform-origin:left;animation:slggEnergyFillV8 1000ms cubic-bezier(.25,.6,.3,1) 450ms both}
+#slggEntryGreeting .slgg-entry-energy i{display:block;position:relative;width:100%;height:100%;border-radius:3px;background:linear-gradient(90deg,transparent,var(--mint) 75%,var(--e-text));box-shadow:0 0 8px var(--mint);transform-origin:left;animation:slggEnergyFillV8 1000ms cubic-bezier(.25,.6,.3,1) 450ms both}
 #slggEntryGreeting .slgg-entry-energy i:after{content:'';position:absolute;right:0;top:50%;width:6px;height:6px;border-radius:50%;transform:translate(50%,-50%);background:var(--e-text);box-shadow:0 0 10px 2px var(--mint)}
-#slggEntryGreeting p{font-size:clamp(12px,1.5vw,16px);font-weight:500;letter-spacing:0;color:var(--e-muted);margin:18px 0 0}
-</style><style id="slgg-entry-exclusive-v9">
-html[data-slgg-entry=play]:not([data-slgg-entry-phase=reveal]) body>:not(#slggEntryGreeting):not(script):not(style):not(link){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
-html[data-slgg-entry=play]:not([data-slgg-entry-phase=reveal]) body>:not(#slggEntryGreeting):not(script):not(style):not(link) *{visibility:hidden!important;pointer-events:none!important}
-html[data-slgg-entry=play] #slggEntryGreeting:not([hidden]){z-index:2147483647!important;background:var(--e-base,#101522);visibility:visible!important}
 #slggEntryGreeting p{display:none!important}
-html[data-slgg-entry=play]:not([data-slgg-entry-phase=reveal]) body>header{animation:none!important}
-html[data-slgg-entry=play][data-slgg-entry-phase=reveal] body>header{animation:slggEntryFade 300ms ease-out both!important}
-html[data-slgg-entry=play]:not([data-slgg-entry-nav=true]) body>#slggPlatformNav{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-html[data-slgg-entry=play]:not([data-slgg-entry-phase=reveal]) #calculatorMain{opacity:0!important}
-html[data-slgg-entry=play][data-slgg-entry-phase=reveal]:not([data-slgg-entry-nav=true]) #calculatorMain{opacity:0!important;pointer-events:none!important}
+@keyframes slggCenterGreeting{0%{opacity:0;transform:translateY(8px)}20%,78%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes slggEnergyFillV8{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes slggEntryFade{from{opacity:0}to{opacity:1}}
+@keyframes slggEntryUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+html[data-slgg-entry-phase=reveal] body>header{animation:slggEntryFade 300ms ease-out both!important}
+html[data-slgg-entry-phase=reveal] body>#slggPlatformNav{animation:slggEntryFade 250ms ease-out 300ms both!important}
+html[data-slgg-entry-phase=reveal] #calculatorMain{animation:slggEntryFade 200ms ease-out 500ms both!important}
+html[data-slgg-entry-phase=reveal] #calculatorMain>#slggPlatformWelcome{animation:slggEntryUp 300ms ease-out 500ms both!important}
+html[data-slgg-entry-phase=reveal] #calculatorMain>#slggCHighlights{animation:slggEntryUp 300ms ease-out 600ms both!important}
+html[data-slgg-entry-phase=reveal] #calculatorMain>#slggPlatformCommunity{animation:slggEntryUp 300ms ease-out 700ms both!important}
 </style></body></html>
