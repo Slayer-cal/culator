@@ -1,11 +1,11 @@
 (()=>{'use strict';
 const nav=document.getElementById('slggPlatformNav'),mobile=document.getElementById('slggMobileMenu');if(!nav||!mobile||document.getElementById('slggPolicyDialog'))return;
 const css=document.createElement('style');css.textContent=`
-.slgg-policy-links{display:grid;gap:3px;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--e-edge)}
+:root{--slgg-policy-gold:#d9bc82}html[data-theme=light]{--slgg-policy-gold:#805a21}\n.slgg-policy-links{display:grid;gap:3px;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--e-edge)}
 :is(#slggPlatformNav,#slggMobileMenu) .slgg-policy-links button{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:40px;width:100%;padding:8px 10px;background:transparent;color:var(--e-text);border:0;border-radius:8px;font-size:13px;font-weight:600;line-height:1.4;text-align:left;box-sizing:border-box;box-shadow:none}
 :is(#slggPlatformNav,#slggMobileMenu) .slgg-policy-links button:hover{background:var(--e-field)}
 :is(#slggPlatformNav,#slggMobileMenu) .slgg-policy-links button svg{width:19px;height:19px;color:var(--e-muted);flex:none}
-:is(#slggPlatformNav,#slggMobileMenu) .slgg-policy-links .slgg-support{color:var(--mint,#c2a46c);background:color-mix(in srgb,var(--mint,#c2a46c) 10%,var(--e-panel));font-weight:750}
+:is(#slggPlatformNav,#slggMobileMenu) .slgg-policy-links .slgg-support{color:var(--slgg-policy-gold);background:color-mix(in srgb,var(--slgg-policy-gold) 10%,var(--e-panel));font-weight:750}
 :is(#slggPlatformNav,#slggMobileMenu) .slgg-policy-links .slgg-support svg{color:inherit}
 #slggPlatformNav.c-nav-collapsed .slgg-policy-links button{justify-content:center;padding:8px 0}
 #slggPlatformNav.c-nav-collapsed .slgg-policy-links .sp-label{display:none!important}
@@ -23,7 +23,7 @@ const css=document.createElement('style');css.textContent=`
 #slggPolicyDialog .policy-account{padding:14px;border-radius:10px;background:var(--e-field);margin:14px 0;display:grid;gap:8px}
 #slggPolicyDialog .policy-bank,#slggPolicyDialog .policy-number{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 #slggPolicyDialog .policy-number strong{font-size:clamp(17px,4.5vw,23px);font-variant-numeric:tabular-nums;color:var(--e-text);white-space:nowrap;user-select:all}
-#slggPolicyDialog .policy-copy{color:var(--mint);font-weight:750}
+#slggPolicyDialog .policy-copy{color:var(--slgg-policy-gold);font-weight:750}
 #slggPolicyDialog .policy-status{min-height:1.5em;margin:0;color:var(--e-muted);font-size:12px}
 `;document.head.append(css);
 const links=[
