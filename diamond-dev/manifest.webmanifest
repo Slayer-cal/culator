@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "슬키지지 SLGG 개발자",
+  "short_name": "SLGG DEV",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171717",
+  "theme_color": "#171717",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
