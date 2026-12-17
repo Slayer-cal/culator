@@ -134,13 +134,32 @@ let visitorRange=7,visitorBusy=false,visitorEpoch=0;
 async function loadVisitors(){if(!secret||visitorBusy||$("view-visitors").hidden)return;visitorBusy=true;const key=secret,epoch=++visitorEpoch;try{const d=await api("visitor-analytics");if(key!==secret||epoch!==visitorEpoch)return;const m=new Map(d.history.map(x=>[x.day,x.visitors]));const date=new Date(d.date+"T00:00:00Z");date.setUTCDate(date.getUTCDate()-1);for(const [id,n] of [["visitorOnline",d.online],["visitorToday",d.todayVisitors],["visitorYesterday",m.get(date.toISOString().slice(0,10))??0],["visitorTotal",d.total]])$(id).textContent=Number(n).toLocaleString("ko-KR")+"명";const rows=Array.from({length:visitorRange},(_,i)=>{const t=new Date(d.date+"T00:00:00Z");t.setUTCDate(t.getUTCDate()-visitorRange+1+i);const day=t.toISOString().slice(0,10);return [day,m.get(day)??0]});const max=Math.max(1,...rows.map(x=>x[1]));$("visitorChart").replaceChildren();for(const [day,n] of rows){const row=document.createElement("div");row.style.cssText="display:grid;grid-template-columns:55px 1fr 72px;align-items:center;gap:10px;font-size:13px";const label=document.createElement("span"),track=document.createElement("div"),bar=document.createElement("div"),value=document.createElement("b");label.textContent=day.slice(5);track.className="track";bar.className="bar";bar.style.width=(n/max*100)+"%";track.append(bar);value.textContent=n.toLocaleString("ko-KR");row.append(label,track,value);$("visitorChart").append(row)}$("visitorStatus").textContent="정상 · "+new Date(d.asOf).toLocaleString("ko-KR",{timeZone:"Asia/Seoul"});}catch(e){if(key===secret){$("visitorStatus").textContent="통계 조회 실패 · "+e.message;for(const id of ["visitorOnline","visitorToday","visitorYesterday","visitorTotal"])$(id).textContent="—";$("visitorChart").replaceChildren();if(e.message==="UNAUTHORIZED")lock();}}finally{visitorBusy=false;}}
 $("visitorRefresh").onclick=loadVisitors;$("visitor7").onclick=()=>{visitorRange=7;loadVisitors()};$("visitor30").onclick=()=>{visitorRange=30;loadVisitors()};setInterval(()=>{if(!document.hidden)loadVisitors()},60000);
 async function restoreAdminSession(){secret="preview";setAuthenticated(true);openTab("decks");}
+function openPromotionFromGuide(data){
+ const rank=data.rank;if(typeof rank!=="string"||!rank||![...$("deckPromotionRank").options].some(o=>o.value===rank))return;
+ const row=data.row,copy=data.copy===true;
+ if(row!==null&&!Array.isArray(row))return;
+ if(row&&!copy&&row[12]!==rank)return;
+ if(row&&copy&&row[12])return;
+ if(row){
+  let matches=deckRows.filter(d=>d.published&&!d.deleted&&JSON.stringify(d.row)===JSON.stringify(row));
+  if(!matches.length)matches=deckRows.filter(d=>d.published&&!d.deleted&&(d.row[12]||"")===(row[12]||"")&&d.row[0]===row[0]&&d.row[1]===row[1]&&d.row[3]===row[3]);
+  if(matches.length===1){chooseDeck(matches[0].id);if(copy)$("deckDuplicate").onclick();}
+  else if(copy&&matches.length===0&&typeof row[1]==="string"&&Number.isInteger(row[2])&&row[2]>=5&&row[2]<=10&&typeof row[3]==="string"&&row[3].length===row[2]&&[...row[3]].every(k=>Object.hasOwn(deckSkills,k))&&[...$("deckCategory").options].some(o=>o.value===row[0])){
+   chooseDeck("");$("deckCategory").value=row[0];$("deckTitle").value=row[1].slice(0,110)+" (승급용)";$("deckCount").value=String(row[2]);drawDeckSlots(row[3]);
+  }else{$("deckNotice").textContent="덱을 특정할 수 없습니다. 목록에서 직접 선택하세요.";return;}
+ }else chooseDeck("");
+ $("deckPromotionRank").value=rank;syncPromotionFields();setDeckStep("basic");
+ $("deckNotice").textContent=copy?"승급용 복제본 · 일반 추천 덱은 유지됩니다. 영상 URL을 함께 입력하세요.":"승급별 덱 · 영상의 기본 정보를 입력하고 저장하세요.";
+}
 if(embeddedDeckMode){
  document.documentElement.classList.add("slgg-embedded-deck");
  document.querySelector("#dashboardHeader h1").textContent="추천 덱 직접 편집";
  document.querySelector("#dashboardHeader p").textContent=embeddedPreview?"개발자 미리보기 · 저장은 이 창에만 적용됩니다.":"관리자 전용 · 저장 즉시 공개 덱에 반영됩니다.";
  if(embeddedPreview)document.querySelector(".deck-heading p").textContent="개발자 미리보기 · 실제 라이브 데이터는 변경되지 않습니다.";
  window.addEventListener("message",e=>{
- if(e.source!==parent||e.origin!==parentOrigin||!secret||$("panel").hidden||!e.data||e.data.type!=="slgg-deck-select"||!Array.isArray(e.data.row))return;
+ if(e.source!==parent||e.origin!==parentOrigin||!secret||$("panel").hidden||!e.data)return;
+ if(e.data.type==="slgg-promotion-edit"){openPromotionFromGuide(e.data);return;}
+ if(e.data.type!=="slgg-deck-select"||!Array.isArray(e.data.row))return;
  const match=deckRows.filter(d=>d.published&&!d.deleted&&JSON.stringify(d.row)===JSON.stringify(e.data.row));
  if(match.length===1){chooseDeck(match[0].id);setDeckStep("skills")}
  else $("deckNotice").textContent="일치하는 덱을 확인할 수 없습니다. 목록에서 직접 선택하세요.";
