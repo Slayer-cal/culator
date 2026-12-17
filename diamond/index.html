@@ -2344,6 +2344,8 @@ body>header:has(#slggNewVisitorGuide[open]){z-index:1000;overflow:visible}
 #slggNewVisitorGuide[open]>summary svg{transform:rotate(180deg)}
 #slggNewVisitorGuide .slgg-visitor-panel{position:absolute;z-index:1;top:calc(100% + 9px);left:50%;transform:translateX(-50%);width:min(590px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:20px 24px;background:var(--e-panel,var(--paper));border:1px solid color-mix(in srgb,var(--e-muted,var(--muted)) 32%,transparent);border-radius:14px;box-shadow:0 16px 42px #0005;color:var(--e-text,var(--ink));text-align:left;font-size:15.5px;line-height:1.85;letter-spacing:.025em;word-break:keep-all;overflow-wrap:anywhere}
 #slggNewVisitorGuide:not([open]) .slgg-visitor-panel{display:none}
+#slggNewVisitorGuide[open] .slgg-visitor-panel{box-shadow:0 0 0 200vmax rgba(0,0,0,.72),0 16px 48px rgba(0,0,0,.45);isolation:isolate}
+
 #slggNewVisitorGuide .slgg-visitor-panel ol{margin:0;padding:0 0 0 1.5em;display:grid;gap:11px;list-style:decimal}
 #slggNewVisitorGuide .slgg-visitor-panel li{padding-left:3px;margin:0}
 #slggNewVisitorGuide .slgg-visitor-panel li::marker{font-weight:750;color:#e4bd75}
