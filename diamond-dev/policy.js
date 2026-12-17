@@ -7,6 +7,9 @@ const css=document.createElement('style');css.textContent=`
 :is(#slggPlatformNav,#slggMobileMenu) .slgg-policy-links button svg{width:19px;height:19px;color:var(--e-muted);flex:none}
 :is(#slggPlatformNav,#slggMobileMenu) .slgg-policy-links .slgg-support{color:var(--slgg-policy-gold);background:color-mix(in srgb,var(--slgg-policy-gold) 10%,var(--e-panel));font-weight:750}
 :is(#slggPlatformNav,#slggMobileMenu) .slgg-policy-links .slgg-support svg{color:inherit}
+:is(#slggPlatformNav,#slggMobileMenu) .slgg-policy-links .slgg-support{gap:6px;padding-inline:6px}
+:is(#slggPlatformNav,#slggMobileMenu) .slgg-policy-links .slgg-support .sp-label{white-space:nowrap;word-break:keep-all;flex:0 0 auto;font-size:12px;letter-spacing:-.35px}
+
 #slggPlatformNav.c-nav-collapsed .slgg-policy-links button{justify-content:center;padding:8px 0}
 #slggPlatformNav.c-nav-collapsed .slgg-policy-links .sp-label{display:none!important}
 @media(max-width:800px){#slggPlatformNav>.slgg-policy-links{display:none!important}}
