@@ -562,7 +562,7 @@ function deckCategories(row){if(farmDeckTabs.includes(row[0]))return [row[0]];if
 
 function createGuideDeckEditor(controls,list,fill,refresh,rank=null){
  const preview=location.pathname.includes('/diamond-dev/');
- const url=preview?new URL('admin-deck-preview.html',location.href):new URL('https://slayer-api.hyoseung65.workers.dev/admin/decks-embedded');
+ const url=preview?new URL('admin-deck-preview.html?v=20261219-2',location.href):new URL('https://slayer-api.hyoseung65.workers.dev/admin/decks-embedded');
  const expectedOrigin=url.origin;
  let frame=null,dialog=null,authenticated=false,ready=false,previewOverride=false,waiting=null,pending=null;
  function sendPending(){if(!pending||!authenticated||!ready||!frame)return;frame.contentWindow.postMessage(pending,expectedOrigin);pending=null;}
