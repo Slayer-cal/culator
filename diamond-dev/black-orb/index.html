@@ -127,7 +127,7 @@ function reverseSingle(popup=false){
  const fmt=v=>v.toLocaleString('ko-KR',{maximumFractionDigits:2});
  let msg='예상 캐릭터 정보가 계산됐어요.\n입력한 증폭 정보와 게임 표시값을 기준으로 계산했어요.';
  if(ready(n)&&num(n.base)>0){const z=actual(n,e),old=actual(o,e),R=((B+z.base)*(100+A+amp(z))/((B+old.base)*(100+A+amp(old)))-1)*100;const ratio=b=>((b+z.base)*(100+A+amp(z))/((b+old.base)*(100+A+amp(old)))-1)*100,loB=Math.max(0,(d.value-d.step)*100/(100+A+a)-x.base),hiB=(d.value+d.step)*100/(100+A+a)-x.base,lo=Math.min(ratio(loB),ratio(hiB)),hi=Math.max(ratio(loB),ratio(hiB));msg+='\n예상 교체 효율: '+fmt(R)+'%\n표시 오차 범위: '+fmt(lo)+'% ~ '+fmt(hi)+'%\n'+(lo>0?'신규 오브 우세':hi<0?'기존 오브 우세':'교체 판단 보류');if(popup){const dmg=v=>[loB,hiB].map(b=>(b+v.base)*(100+A+amp(v))/100);showReverseResult(e,lo,hi,dmg(old),dmg(z));}}else if(popup){out.textContent='신규 오브 정보를 먼저 입력해 주세요.';return}
- out.textContent=msg;
+ out.textContent=popup&&($('resultClock').open||$('resultDialog').open)?'':msg;
 }
 function reverseRun(popup=false){
  if(!$('revBoth').checked)return reverseSingle(popup===true);
@@ -142,7 +142,7 @@ function reverseRun(popup=false){
  let msg=e+'속성 · 역산 후보 '+rs.length+'개\n'+rs.map((v,j)=>'후보 '+(j+1)+': 기본 '+fmt(v.base)+'% / 나머지 증폭 '+fmt(v.amp)+'%').join('\n');
  msg+='\n표시 오차 고려 범위: '+bounds.map(v=>'기본 '+fmt(v.bl)+'~'+fmt(v.bh)+'%, 증폭 '+fmt(v.al)+'~'+fmt(v.ah)+'%').join(' / ');
  if(ready(n)){const z=actual(n,e);if(z.base>0){const az=amp(z),old=actual(o,e),ao=amp(old),ratio=(B,A)=>((B+z.base)*(100+A+az)/((B+old.base)*(100+A+ao))-1)*100,rr=bounds.flatMap(v=>[v.bl,v.bh].flatMap(B=>[v.al,v.ah].map(A=>ratio(B,A)))),lo=Math.min(...rr),hi=Math.max(...rr);msg+='\n예상 교체 효율 범위: '+fmt(lo)+'% ~ '+fmt(hi)+'%\n'+(lo>0?'범위 내 신규 오브 우세':hi<0?'범위 내 기존 오브 우세':'교체 판단 보류 · 추가 측정 필요');if(popup===true){const dmg=v=>{const ds=bounds.flatMap(b=>[b.bl,b.bh].flatMap(B=>[b.al,b.ah].map(A=>(B+v.base)*(100+A+amp(v))/100)));return [Math.min(...ds),Math.max(...ds)]};showReverseResult(e,lo,hi,dmg(old),dmg(z));}}}
- out.textContent=msg+'\n실험 기능 · 정밀 프로필에는 자동 저장하지 않아요.';
+ out.textContent=popup===true&&($('resultClock').open||$('resultDialog').open)?'':msg+'\n실험 기능 · 정밀 프로필에는 자동 저장하지 않아요.';
 }
 let profileMode='simple';
 function syncProfileMode(){const detail=profileMode==='detail';$('profile').hidden=!detail;$('reverseProfile').hidden=detail;$('otherAmp').hidden=!detail&&$('revBoth').checked;$('profileSimple').setAttribute('aria-pressed',String(!detail));$('profileDetail').setAttribute('aria-pressed',String(detail));if(detail)$('profile').open=true;calc();}
@@ -150,7 +150,7 @@ $('profileSimple').onclick=()=>{profileMode='simple';syncProfileMode();render()}
 $('profileDetail').onclick=()=>{profileMode='detail';syncProfileMode();render()};
 function setRevAwake(on){$('revAwake').checked=on;$('revAwakeOn').setAttribute('aria-pressed',String(on));$('revAwakeOff').setAttribute('aria-pressed',String(!on));$('revOutput').textContent='';}
 $('revAwakeOn').onclick=()=>setRevAwake(true);$('revAwakeOff').onclick=()=>setRevAwake(false);
-$('revRun').onclick=reverseRun;
+$('revRun').onclick=()=>reverseRun(true);
 $('revBoth').onchange=()=>{const b=$('revBoth').checked;$('revSingle').hidden=b;$('revDouble').hidden=!b;$('revHelp').textContent=b?'같은 오브의 각성 전후 데미지를 입력해 주세요. 다른 성장 수치는 그대로 유지해 주세요.':'나머지 성장 수치는 자동으로 계산해요.';$('revOutput').textContent='';syncProfileMode();};
 document.addEventListener('input',()=>{$('revOutput').textContent='';});
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-el],[data-toggle],#save')){$('revOutput').textContent='';if(ev.target.closest('[data-el]'))for(const k of ['revCurrent','revOff','revOn'])$(k).value='';}});
