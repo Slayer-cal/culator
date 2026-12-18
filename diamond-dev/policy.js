@@ -28,6 +28,19 @@ const css=document.createElement('style');css.textContent=`
 #slggPolicyDialog .policy-number strong{font-size:clamp(17px,4.5vw,23px);font-variant-numeric:tabular-nums;color:var(--e-text);white-space:nowrap;user-select:all}
 #slggPolicyDialog .policy-copy{color:var(--slgg-policy-gold);font-weight:750}
 #slggPolicyDialog .policy-status{min-height:1.5em;margin:0;color:var(--e-muted);font-size:12px}
+
+#slggPolicyDialog:not([data-policy=support]){width:min(720px,calc(100% - 28px));max-height:85dvh;overflow:hidden}
+#slggPolicyDialog:not([data-policy=support])[open]{display:flex;flex-direction:column}
+#slggPolicyDialog:not([data-policy=support]) .policy-head{flex:none}
+#slggPolicyDialog:not([data-policy=support]) h2{font-size:22px}
+#slggPolicyDialog:not([data-policy=support]) .policy-body{overflow:auto;min-height:0;padding:20px 26px 26px;font-size:15px;line-height:1.85;word-break:keep-all;overflow-wrap:break-word;font-weight:400}
+#slggPolicyDialog:not([data-policy=support]) h3{display:flex;align-items:center;gap:9px;font-size:17px;color:#c5a6ff;border-top:1px solid var(--e-edge);padding-top:17px;margin:22px 0 10px;line-height:1.5}
+html[data-theme=light] #slggPolicyDialog:not([data-policy=support]) h3{color:#6542a6}
+#slggPolicyDialog .policy-index{font-size:13px;font-variant-numeric:tabular-nums;flex:none}
+#slggPolicyDialog .policy-section-icon{width:19px;height:19px;flex:none}
+#slggPolicyDialog .policy-warning{color:#e6bd79;font-weight:700}
+html[data-theme=light] #slggPolicyDialog .policy-warning{color:#805a21}
+@media(max-width:600px){#slggPolicyDialog:not([data-policy=support]) .policy-body{padding:16px;font-size:14px}#slggPolicyDialog:not([data-policy=support]) h2{font-size:19px}#slggPolicyDialog:not([data-policy=support]) h3{font-size:16px}}
 `;document.head.append(css);
 const links=[
 ['support','개발자에게 커피 한 잔 후원하기','M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z M17 9h2a3 3 0 1 1 0 6h-2 M7 3v2 M12 3v2'],
@@ -46,7 +59,7 @@ const dialog=document.createElement('dialog');dialog.id='slggPolicyDialog';dialo
 const body=dialog.querySelector('.policy-body'),title=dialog.querySelector('h2'),close=dialog.querySelector('.policy-head button');
 close.onclick=()=>dialog.close();let fromMobile=false;
 dialog.addEventListener('close',()=>{if(fromMobile){fromMobile=false;if(matchMedia('(max-width:800px)').matches&&!mobile.open)mobile.showModal()}});
-function open(key,label,viaMobile){fromMobile=viaMobile;if(mobile.open)mobile.close();title.textContent=label;body.innerHTML=pages[key];dialog.showModal();dialog.scrollTop=0;close.focus();const copy=body.querySelector('.policy-copy');if(copy)copy.onclick=async()=>{const status=body.querySelector('.policy-status');try{await navigator.clipboard.writeText('472-910331-81107');status.textContent='계좌번호를 복사했어요.'}catch{status.textContent='자동 복사가 어려워요. 계좌번호를 길게 눌러 복사해 주세요.'}}}
+function open(key,label,viaMobile){fromMobile=viaMobile;if(mobile.open)mobile.close();title.textContent=label;dialog.dataset.policy=key;body.innerHTML=pages[key];if(key!=='support'){const paths=['M4 5h16v14H4z M8 9h8 M8 13h8','M12 3l8 4v5c0 5-4 8-8 10-4-2-8-5-8-10V7z','M4 6h16v12H4z M8 10h8','M4 4h16v12H9l-5 4z'];body.querySelectorAll('h3').forEach((h,i)=>{const n=document.createElement('span');n.className='policy-index';n.textContent=String(i+1).padStart(2,'0')+'.';n.setAttribute('aria-hidden','true');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','policy-section-icon');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.6');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',paths[i%paths.length]);svg.append(p);h.prepend(svg,n)});for(const p of body.querySelectorAll('p')){const phrase='공개 게시판이므로 이름, 연락처, 개인정보나 권리 증빙 원본은 올리지 말아 주세요.';if(p.textContent.includes(phrase)){const parts=p.textContent.split(phrase);const strong=document.createElement('strong');strong.className='policy-warning';strong.textContent=phrase;p.replaceChildren(parts[0],strong,parts[1])}}}dialog.showModal();body.scrollTop=0;dialog.scrollTop=0;close.focus();const copy=body.querySelector('.policy-copy');if(copy)copy.onclick=async()=>{const status=body.querySelector('.policy-status');try{await navigator.clipboard.writeText('472-910331-81107');status.textContent='계좌번호를 복사했어요.'}catch{status.textContent='자동 복사가 어려워요. 계좌번호를 길게 눌러 복사해 주세요.'}}}
 function make(viaMobile){const group=document.createElement('section');group.className='slgg-policy-links';group.setAttribute('aria-label','후원 및 운영 안내');for(const [key,label,path] of links){const b=document.createElement('button');b.type='button';b.title=label;b.setAttribute('aria-label',label);b.dataset.policy=key;if(key==='support')b.className='slgg-support';const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.7');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',path);svg.append(p);const labelEl=document.createElement('span');labelEl.className='sp-label';labelEl.textContent=label;b.append(svg,labelEl);b.onclick=()=>open(key,label,viaMobile);group.append(b)}return group}
 nav.insertBefore(make(false),nav.querySelector('.sp-foot'));mobile.append(make(true));
 })();
