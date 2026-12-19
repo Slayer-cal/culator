@@ -26,14 +26,15 @@
   let saved=null;try{saved=localStorage.getItem('slgg.locale')}catch{}
   const requested=normalize(new URLSearchParams(location.search).get('lang'));
   let locale=requested||normalize(saved)||normalize(navigator.language.split('-')[0])||'en';
-  const t=(key,vars={})=>(messages[locale][key]??messages.ko[key]??key).replace(/\{(\w+)\}/g,(m,k)=>Object.hasOwn(vars,k)?String(vars[k]):m);
+  const label=key=>locale==='ko'?key:(Object.hasOwn(uiLabels,key)?uiLabels[key]:key);
+  const t=(key,vars={})=>(messages[locale][key]??messages.ko[key]??label(key)).replace(/\{(\w+)\}/g,(m,k)=>Object.hasOwn(vars,k)?String(vars[k]):m);
   const originalText=new WeakMap();
   function translateLabels(){
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
     while((n=walker.nextNode())){
       const p=n.parentElement;if(!p||p.closest('script,style,textarea,input,select,option,[contenteditable],[data-slgg-i18n],#slggLocaleSwitch'))continue;
       const previous=originalText.get(n);const raw=previous&&n.nodeValue===previous.rendered?previous.raw:n.nodeValue;
-      const key=raw.trim();const translated=locale==='ko'?key:uiLabels[key];
+      const key=raw.trim();const translated=label(key);
       const rendered=typeof translated==='string'?raw.replace(key,()=>translated):raw;
       originalText.set(n,{raw,rendered});if(n.nodeValue!==rendered)n.nodeValue=rendered;
     }
@@ -41,6 +42,7 @@
   function render(){
     translateLabels();
     document.documentElement.lang=locale;
+    document.title=t('title');
     document.querySelectorAll('[data-slgg-i18n]').forEach(el=>{el.textContent=t(el.dataset.slggI18n)});
     document.querySelectorAll('[data-slgg-language]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.slggLanguage===locale)));
     document.querySelectorAll('[data-slgg-i18n-label]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.slggI18nLabel)));
@@ -60,7 +62,7 @@
     const url=new URL(location.href);url.searchParams.set('lang',value);history.replaceState(history.state,'',url);
     render();root.dispatchEvent(new CustomEvent('slgg:localechange',{detail:{locale}}));return true;
   }
-  root.SLGGI18n=Object.freeze({t,setLocale,get locale(){return locale},render});
+  root.SLGGI18n=Object.freeze({t,label,setLocale,get locale(){return locale},render});
   function init(){
     const host=document.querySelector('body > header .wrap.top');
     if(!host)return;
@@ -75,6 +77,11 @@
     locale='ko';
     render();
     setLocale(initial);
+    const faqObserver=new MutationObserver(records=>{
+      if(locale==='ko')return;
+      if(records.some(record=>record.target.parentElement?.closest('#slggHomeFAQ')||record.target.nodeType===1&&record.target.closest('#slggHomeFAQ')||Array.from(record.addedNodes).some(n=>n.nodeType===1&&(n.id==='slggHomeFAQ'||n.querySelector('#slggHomeFAQ')))))translateLabels();
+    });
+    faqObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })(window);
