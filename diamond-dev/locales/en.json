@@ -482,5 +482,7 @@
   "성장 방법, 목표 승급 등": "Growth method, target promotion, etc.",
   "스테이지 종합 정보": "Stage overview",
   "스테이지 모듈을 불러오지 못했습니다. 새로고침해 주세요.": "Could not load the stage module. Refresh the page.",
-  "목표 등급과 수량만 선택하세요. 불멸은 12신화, 고대는 12불멸 달성 비용을 자동 포함합니다. 이미 보유한 상위 등급은 유지합니다.": "Select only the target grade and quantity. Immortal includes the cost of reaching 12 Mythic spirits; Ancient includes 12 Immortal spirits. Higher grades already owned are retained."
+  "목표 등급과 수량만 선택하세요. 불멸은 12신화, 고대는 12불멸 달성 비용을 자동 포함합니다. 이미 보유한 상위 등급은 유지합니다.": "Select only the target grade and quantity. Immortal includes the cost of reaching 12 Mythic spirits; Ancient includes 12 Immortal spirits. Higher grades already owned are retained.",
+  "일일 총 수급량 {daily}개 · 월간 약 {monthly}개": "Daily income: {daily} · Approx. {monthly}/month",
+  "목표 기간 {days}일": "Target period: {days} days"
 }
