@@ -3,7 +3,7 @@ import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
-const publicFiles = ['index.html', 'robots.txt', 'sitemap.xml', 'rage-switching.mp4', 'luck-dps.html', 'diamond', 'guild-board'];
+const publicFiles = ['index.html', 'robots.txt', 'sitemap.xml', 'rage-switching.mp4', 'rave-guide.mp4', 'luck-dps.html', 'diamond', 'guild-board'];
 const skip = new Set(['.git', '.gitkeep', '.DS_Store', 'node_modules']);
 let count = 0;
 function copy(src, dest) {
