@@ -1,5 +1,11 @@
+User-agent: ChatGPT-User
+Allow: /diamond-dev/
+Disallow: /diamond-dev-guild/
+Disallow: /luck-dps.html
+
 User-agent: *
 Disallow: /diamond-dev/
 Disallow: /diamond-dev-guild/
 Disallow: /luck-dps.html
+
 Sitemap: https://slgg.kr/sitemap.xml
