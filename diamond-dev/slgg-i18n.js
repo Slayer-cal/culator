@@ -28,6 +28,12 @@
   let locale=requested||normalize(saved)||normalize(navigator.language.split('-')[0])||'en';
   const label=key=>locale==='ko'?key:(Object.hasOwn(uiLabels,key)?uiLabels[key]:key);
   const t=(key,vars={})=>(messages[locale][key]??messages.ko[key]??label(key)).replace(/\{(\w+)\}/g,(m,k)=>Object.hasOwn(vars,k)?String(vars[k]):m);
+  const localeTag=()=>({ko:'ko-KR',en:'en-US',ja:'ja-JP'}[locale]);
+  const number=(value,options={})=>new Intl.NumberFormat(localeTag(),options).format(value);
+  const unit=(value,name,options={})=>new Intl.NumberFormat(localeTag(),{style:'unit',unit:name,unitDisplay:'long',...options}).format(value);
+  function duration(parts){
+    return ['day','hour','minute','second'].filter(k=>Number.isFinite(parts[k])&&parts[k]>0).map(k=>unit(parts[k],k)).join(locale==='ja'?'':' ')||unit(0,'second');
+  }
   const originalText=new WeakMap();
   function translateLabels(){
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
@@ -62,7 +68,7 @@
     const url=new URL(location.href);url.searchParams.set('lang',value);history.replaceState(history.state,'',url);
     render();root.dispatchEvent(new CustomEvent('slgg:localechange',{detail:{locale}}));return true;
   }
-  root.SLGGI18n=Object.freeze({t,label,setLocale,get locale(){return locale},render});
+  root.SLGGI18n=Object.freeze({t,label,number,unit,duration,setLocale,get locale(){return locale},render});
   function init(){
     const host=document.querySelector('body > header .wrap.top');
     if(!host)return;
