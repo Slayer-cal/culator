@@ -4167,8 +4167,9 @@ html:not(.quick-goal-mode) #calculatorMain[data-section=calculator][data-view=wo
 }
 </style>
 <style id="slgg-spirit-cards-v4">
-#calculatorWorkspace>.layout:has(>#form.spirit-workspace){grid-template-columns:minmax(0,1fr)}
-#calculatorWorkspace>.layout>#result.spirit-result{display:none!important}
+html body #calculatorMain #calculatorWorkspace .layout:has(>#form.spirit-workspace){grid-template-columns:minmax(0,1fr)!important}
+html body #calculatorMain #calculatorWorkspace .layout:has(>#form.spirit-workspace)>#form{grid-column:1/-1;width:100%;min-width:0}
+html body #calculatorMain #calculatorWorkspace .layout:has(>#form.spirit-workspace)>#result{display:none!important}
 #calculatorWorkspace:has(#form.spirit-workspace)>.mobile-result-link,#calculatorWorkspace:has(#form.spirit-workspace)>#premiumMetrics{display:none!important}
 #calculatorMain #form.spirit-workspace{position:relative}
 #calculatorMain #form.spirit-workspace .sp4-top-result{position:absolute;right:18px;top:18px;color:var(--mint);background:var(--e-field);border-color:var(--mint);font-size:13px}
