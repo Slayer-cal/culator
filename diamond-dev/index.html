@@ -4880,7 +4880,7 @@ document.addEventListener('slayer-lobby-ready',enable);window.addEventListener('
   setTimeout(()=>{root.dataset.slggEntryPhase='body';positionNav()},550);
   setTimeout(()=>{delete root.dataset.slggEntryPhase;delete main.dataset.homeMotion},1350);
  };
- if(installedApp){if(greeting)greeting.hidden=true;delete root.dataset.slggEntryPhase;delete main.dataset.homeMotion;}else if(intro){window.scrollTo({top:0,behavior:'instant'});root.dataset.slggEntryPhase='greeting';greeting.hidden=false;setTimeout(reveal,1750);}
+ if(installedApp){if(greeting)greeting.hidden=true;delete root.dataset.slggEntryPhase;delete main.dataset.homeMotion;}else if(intro){window.scrollTo({top:0,behavior:'instant'});root.dataset.slggEntryPhase='greeting';greeting.hidden=false;queueMicrotask(()=>setTimeout(reveal,greeting.classList.contains('slgg-winter-entry')?3200:1750));}
  else if(animate){reveal();}
  else{if(greeting)greeting.hidden=true;delete root.dataset.slggEntryPhase;}
  positionNav();main.dataset.homeShellReady='true';try{homeState()}finally{root.dataset.slggShellReady='true';}
@@ -5468,4 +5468,12 @@ html body #slggPlatformNav #slggCalculatorSubnav button[data-calc]{border:0!impo
 html body #slggPlatformNav #slggCalculatorSubnav button[data-calc]:not([aria-current=page]):not(.active):not([aria-pressed=true]):not(:hover){color:color-mix(in srgb,var(--e-text,var(--ink)) 80%,var(--e-panel))!important;background:transparent!important}
 }
 @media(max-width:768px){html body #slggPlatformNav #slggCalculatorSubnav button[data-calc]{margin-left:0!important;width:100%!important;max-width:100%!important}}
+</style><style id="slgg-winter-entry-candy">
+#slggEntryGreeting.slgg-winter-entry .slgg-winter-flight{animation-duration:3s}
+#slggEntryGreeting.slgg-winter-entry .slgg-entry-inner{animation-duration:3s;animation-delay:150ms}
+#slggEntryGreeting.slgg-winter-entry .slgg-entry-energy{width:min(230px,65%);height:8px;border-radius:999px;background:color-mix(in srgb,var(--e-text) 12%,transparent);box-shadow:0 0 0 1px #d5b67a40}
+#slggEntryGreeting.slgg-winter-entry .slgg-entry-energy i{border-radius:999px;background:repeating-linear-gradient(125deg,#fff3df 0 8px,#b83d49 8px 16px);box-shadow:0 0 8px #d5b67a55;transform-origin:left;animation:slggCandyFill 2.6s ease-out 350ms both}
+#slggEntryGreeting.slgg-winter-entry .slgg-entry-energy i:after{content:'✦';width:auto;height:auto;background:none;color:#dfc18a;font-size:18px;line-height:1;box-shadow:none;text-shadow:0 0 8px #dfc18a}
+@keyframes slggCandyFill{from{width:0}to{width:100%}}
+@media(prefers-reduced-motion:reduce){#slggEntryGreeting.slgg-winter-entry .slgg-entry-inner,#slggEntryGreeting.slgg-winter-entry .slgg-entry-energy i{animation:none!important}}
 </style></body></html>
