@@ -4142,7 +4142,7 @@ root.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();fini
   const click=id=>document.getElementById(id)?.click();
   function run(){
     if(document.documentElement.classList.contains("dev-locked"))return;
-    if(Object.hasOwn(basic,tab))openCalculatorTab(basic[tab]);
+    if(Object.hasOwn(basic,tab)){openCalculatorTab(basic[tab]);if(tab==="spirit"&&["leo","veil"].includes(params.get("karmaSpirit"))){const trigger=document.querySelector('#form [data-type="karma"]');if(trigger){trigger.click();const warning=document.querySelector('.sj-karma-warning[open]');warning?.querySelector('[data-ok]')?.addEventListener('click',()=>{document.querySelector('#form .sj-special [data-special="'+(params.get("karmaSpirit")==="leo"?"레오":"베일")+'"]')?.click()},{once:true});}}}
     else if(special.has(tab)||management.has(tab)){if(management.has(tab))click("lobbyGrowthOpen");openPlanner(tab);}
     else if(tab==="fusion"){click("diamondCategory");openFamManual();}
     else if(tab==="spirit-guide"){click("settingGuideLaunch");click("sgOpen");}
