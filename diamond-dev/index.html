@@ -4980,8 +4980,9 @@ document.addEventListener('slayer-lobby-ready',enable);window.addEventListener('
  if(main.dataset.homeShellReady==='true')return;
  const root=document.documentElement;
  const installedApp=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
- const intro=!installedApp&&!!by('slggEntryGreeting')&&main.dataset.section==='lobby'&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'&&!location.hash&&!root.classList.contains('quick-goal-mode')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
- const animate=!installedApp&&main.dataset.section==='lobby'&&!root.classList.contains('quick-goal-mode')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let entrySeen=!!window.slggIsReload;try{entrySeen=entrySeen||sessionStorage.getItem('slggDevIntroSeenV1')==='1';sessionStorage.setItem('slggDevIntroSeenV1','1')}catch(e){};
+ const intro=!entrySeen&&!installedApp&&!!by('slggEntryGreeting')&&main.dataset.section==='lobby'&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'&&!location.hash&&!root.classList.contains('quick-goal-mode')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const animate=!entrySeen&&!installedApp&&main.dataset.section==='lobby'&&!root.classList.contains('quick-goal-mode')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
  const greeting=by('slggEntryGreeting');
  const reveal=()=>{
   if(greeting)greeting.hidden=true;
@@ -4991,7 +4992,7 @@ document.addEventListener('slayer-lobby-ready',enable);window.addEventListener('
   setTimeout(()=>{root.dataset.slggEntryPhase='body';positionNav()},550);
   setTimeout(()=>{delete root.dataset.slggEntryPhase;delete main.dataset.homeMotion},1350);
  };
- if(installedApp){if(greeting)greeting.hidden=true;delete root.dataset.slggEntryPhase;delete main.dataset.homeMotion;}else if(intro){window.scrollTo({top:0,behavior:'instant'});root.dataset.slggEntryPhase='greeting';greeting.hidden=false;queueMicrotask(()=>setTimeout(reveal,1750));}
+ if(installedApp||entrySeen){if(greeting)greeting.hidden=true;delete root.dataset.slggEntryPhase;delete main.dataset.homeMotion;}else if(intro){window.scrollTo({top:0,behavior:'instant'});root.dataset.slggEntryPhase='greeting';greeting.hidden=false;queueMicrotask(()=>setTimeout(reveal,1750));}
  else if(animate){reveal();}
  else{if(greeting)greeting.hidden=true;delete root.dataset.slggEntryPhase;}
  positionNav();main.dataset.homeShellReady='true';try{homeState()}finally{root.dataset.slggShellReady='true';}
