@@ -2,6 +2,609 @@
    Sources and verification status: i18n/README.md. */
 (function(root){
 'use strict';
+// Source-specific game terms; see README.md for evidence and limitations.
+const gameGlossary=Object.freeze({
+  "skills": {
+    "불꽃 베기": "Fire Slash",
+    "화염 베기": "Flame Slash",
+    "연옥 화염 베기": "Hellfire Slash",
+    "열풍": "Hot Blast",
+    "진 열풍": "Fire Blast",
+    "화염 파동": "Flame Wave",
+    "불기둥": "Pillar of Fire",
+    "불의 검": "Fire Sword",
+    "타오르는 검": "Burning Sword",
+    "분노": "Rage",
+    "워리어번": "Warrior Burn",
+    "아이스 스톤": "Ice Stone",
+    "아이스 샤워": "Ice Shower",
+    "아이스 타임": "Ice Time",
+    "파도 베기": "Water Slash",
+    "마나의 축복": "Mana's Blessing",
+    "메디테이션": "Meditation",
+    "블리자드": "Blizzard",
+    "격류": "Strong Current",
+    "흐르는 칼날": "Flowing Blade",
+    "굽이치는 칼날": "Curved Blade",
+    "춤추는 파도": "Dancing Waves",
+    "번개 베기": "Lightning Slash",
+    "천둥 베기": "Thunder Slash",
+    "수라 번개 베기": "Thunderbolt Slash",
+    "뇌격": "Lightning Stroke",
+    "적뢰": "Red Lightning",
+    "전광석화": "Fulgurous",
+    "신속": "Supersonic",
+    "가속의 검": "Speed Sword",
+    "바람의 검": "Wind Sword",
+    "고속이동": "Agile",
+    "뇌신": "Lightning Body",
+    "스톤 스트라이크": "Stone Strike",
+    "파워 스트라이크": "Power Strike",
+    "기가 스트라이크": "Giga Strike",
+    "파워 임팩트": "Power Impact",
+    "기가 임팩트": "Giga Impact",
+    "마수 사냥": "Demon Hunt",
+    "괴력난신": "Wrath of Gods",
+    "강철의 의지": "Iron Will",
+    "땅의 의지": "Earth's Will",
+    "대지의 축복": "Ground's Blessing",
+    "라이프 마나": "Life Mana",
+    "레이브": "Rave",
+    "만트라": "Mantra"
+  },
+  "passives": {
+    "집중 사격": "Intensive Fire",
+    "숲의 도움": "Blessing of Forest",
+    "요정의 노래": "Song of Elf",
+    "바람의 노래": "Wind's Song",
+    "요정의 찬가": "Elf's Hymn",
+    "바람의 이해": "Wind's Understanding",
+    "요정의 손길": "Spirit's Touch",
+    "약점 간파": "Detect Weakness",
+    "바람의 교감": "Wind Interaction",
+    "투지": "Fortitude",
+    "광기": "Lunatic",
+    "검무": "Blade Dance",
+    "소울 캐치": "Soul Catch",
+    "연성의 지혜": "Ductility's Wisdom",
+    "대지의 이해": "Earth's Understanding",
+    "무질서": "Disorder",
+    "봉쇄": "Lockdown",
+    "대지의 교감": "Earth Interaction",
+    "섀도우 스텝": "Shadow Step",
+    "섀도우 댄스": "Shadow Dance",
+    "골드 러시": "Gold Rush",
+    "붉은 탐욕": "Red Greed",
+    "골드러시 II": "Gold Rush II",
+    "화염의 이해": "Flame's Understanding",
+    "캐스팅": "Casting",
+    "그림자 낙인": "Shadow Brand",
+    "화염의 교감": "Communion of Flames",
+    "마나 도프": "Mana Dope",
+    "마나 증폭": "Mana Amplification",
+    "전쟁의 지혜": "Wisdom of War",
+    "심해의 노래": "Deep Sea Song",
+    "심연의 찬가": "Hymn of the Abyss",
+    "바다의 이해": "Sea's Understanding",
+    "룬 마법": "Rune Magic",
+    "마법 차단": "Block Magic",
+    "바다의 교감": "Sea Interaction"
+  },
+  "spirits": {
+    "살라": "Sala",
+    "뭄": "Mum",
+    "보": "Bo",
+    "아크": "Ark",
+    "토드": "Todd",
+    "루가": "Luga",
+    "헤르": "Herh",
+    "제피": "Zappy",
+    "카트": "Kart",
+    "로어": "Loar",
+    "라돈": "Radon",
+    "노아": "Noah",
+    "레오": "Leo",
+    "베일": "Veil"
+  },
+  "familiars": {
+    "나": "NA",
+    "리온": "RION",
+    "르": "RU",
+    "무스": "MUS",
+    "포": "PO",
+    "쿠": "KU",
+    "페": "PE",
+    "샤": "SHA",
+    "히": "HI",
+    "아": "A",
+    "제": "JE",
+    "티": "TI"
+  },
+  "content": {
+    "순환의 샘": "Fountain of Circulation",
+    "순환의샘": "Fountain of Circulation",
+    "순환의 숲": "Forest of Circulation",
+    "순환의숲": "Forest of Circulation",
+    "순숲": "Forest of Circulation",
+    "폐쇄된 대광산": "Closed Mine",
+    "폐광": "Closed Mine",
+    "수련의 동굴": "Training Cave",
+    "수련동굴": "Training Cave",
+    "시공의 균열": "Dimensional Rift",
+    "시공": "Dimensional Rift",
+    "잠자는 화염의 은신처": "Shelter of Sleeping Flame",
+    "봉인된 신전": "Sealed Shrine",
+    "마력의 제단": "Mana Altar",
+    "영혼 구슬": "Soul Marble",
+    "사역마 숙련도": "Familiar Proficiency",
+    "속성석": "Element Stones",
+    "잠재된 힘": "Latent Power",
+    "훈련일지": "Training Diary",
+    "비스트": "Beast",
+    "악세사리": "Accessory",
+    "동료 전직": "Companion Advancement"
+  },
+  "soulWeapons": {
+    "80": {
+      "ko": "순수",
+      "en": "Innocence",
+      "color": "green"
+    },
+    "100": {
+      "ko": "냉정",
+      "en": "Coolness",
+      "color": "blue"
+    },
+    "120": {
+      "ko": "갈망",
+      "en": "Desire",
+      "color": "red"
+    },
+    "140": {
+      "ko": "노력",
+      "en": "Effort",
+      "color": "green"
+    },
+    "160": {
+      "ko": "인내",
+      "en": "Patience",
+      "color": "blue"
+    },
+    "180": {
+      "ko": "증오",
+      "en": "Hatred",
+      "color": "red"
+    },
+    "200": {
+      "ko": "위풍",
+      "en": "Dignity",
+      "color": "green"
+    },
+    "220": {
+      "ko": "고뇌",
+      "en": "Agony",
+      "color": "blue"
+    },
+    "240": {
+      "ko": "환희",
+      "en": "Joy",
+      "color": "red"
+    },
+    "260": {
+      "ko": "분노",
+      "en": "Rage",
+      "color": "green"
+    },
+    "280": {
+      "ko": "위로",
+      "en": "Condolence",
+      "color": "blue"
+    },
+    "300": {
+      "ko": "열망",
+      "en": "Yearning",
+      "color": "red"
+    },
+    "320": {
+      "ko": "긍지",
+      "en": "Pride",
+      "color": "green"
+    },
+    "340": {
+      "ko": "용맹",
+      "en": "Bravery",
+      "color": "blue"
+    },
+    "360": {
+      "ko": "폭주",
+      "en": "Runaway",
+      "color": "red"
+    },
+    "380": {
+      "ko": "무딘",
+      "en": "Dullness",
+      "color": "green"
+    },
+    "400": {
+      "ko": "호쾌",
+      "en": "Exciting",
+      "color": "blue"
+    },
+    "420": {
+      "ko": "타락",
+      "en": "Corruption",
+      "color": "red"
+    },
+    "440": {
+      "ko": "낭만",
+      "en": "Romance",
+      "color": "green"
+    },
+    "460": {
+      "ko": "고요",
+      "en": "Silence",
+      "color": "blue"
+    },
+    "480": {
+      "ko": "망각",
+      "en": "Oblivion",
+      "color": "red"
+    },
+    "500": {
+      "ko": "미련",
+      "en": "Regret",
+      "color": "green"
+    },
+    "520": {
+      "ko": "의지",
+      "en": "Willingness",
+      "color": "blue"
+    },
+    "540": {
+      "ko": "투지",
+      "en": "Grit",
+      "color": "red"
+    },
+    "560": {
+      "ko": "소망",
+      "en": "Hope",
+      "color": "green"
+    },
+    "580": {
+      "ko": "평정",
+      "en": "Calmness",
+      "color": "blue"
+    },
+    "600": {
+      "ko": "로망",
+      "en": "Dream",
+      "color": "red"
+    },
+    "620": {
+      "ko": "믿음",
+      "en": "Faith",
+      "color": "green"
+    },
+    "640": {
+      "ko": "유혹",
+      "en": "Temptation",
+      "color": "blue"
+    },
+    "660": {
+      "ko": "상처",
+      "en": "Wound",
+      "color": "red"
+    },
+    "680": {
+      "ko": "야성",
+      "en": "Wild",
+      "color": "green"
+    },
+    "700": {
+      "ko": "야망",
+      "en": "Ambition",
+      "color": "blue"
+    },
+    "720": {
+      "ko": "고독",
+      "en": "Solitude",
+      "color": "red"
+    },
+    "740": {
+      "ko": "질투",
+      "en": "Envy",
+      "color": "green"
+    },
+    "760": {
+      "ko": "지혜",
+      "en": "Wisdom",
+      "color": "blue"
+    },
+    "780": {
+      "ko": "이상",
+      "en": "Vision",
+      "color": "red"
+    },
+    "800": {
+      "ko": "시련",
+      "en": "Ordeal",
+      "color": "green"
+    },
+    "820": {
+      "ko": "우정",
+      "en": "Friendship",
+      "color": "blue"
+    },
+    "840": {
+      "ko": "노련",
+      "en": "Skilfulness",
+      "color": "red"
+    },
+    "860": {
+      "ko": "여유",
+      "en": "Relax",
+      "color": "green"
+    },
+    "880": {
+      "ko": "자만",
+      "en": "Conceit",
+      "color": "blue"
+    },
+    "900": {
+      "ko": "본능",
+      "en": "Instinct",
+      "color": "red"
+    },
+    "920": {
+      "ko": "황홀",
+      "en": "Ecstasy",
+      "color": "green"
+    },
+    "940": {
+      "ko": "명예",
+      "en": "Honor",
+      "color": "blue"
+    },
+    "960": {
+      "ko": "위대",
+      "en": "Grand",
+      "color": "red"
+    },
+    "980": {
+      "ko": "축복",
+      "en": "Blessing",
+      "color": "green"
+    },
+    "1000": {
+      "ko": "투혼",
+      "en": "FightingWill",
+      "color": "blue"
+    },
+    "1020": {
+      "ko": "변화",
+      "en": "Transition",
+      "color": "red"
+    },
+    "1040": {
+      "ko": "흥미",
+      "en": "Interest",
+      "color": "green"
+    },
+    "1060": {
+      "ko": "총명",
+      "en": "Intelligence",
+      "color": "blue"
+    },
+    "1080": {
+      "ko": "탐욕",
+      "en": "Greed",
+      "color": "red"
+    },
+    "1100": {
+      "ko": "맹세",
+      "en": "Vow",
+      "color": "green"
+    },
+    "1120": {
+      "ko": "불안",
+      "en": "Anxiety",
+      "color": "blue"
+    },
+    "1140": {
+      "ko": "혈기",
+      "en": "Vigor",
+      "color": "red"
+    },
+    "1160": {
+      "ko": "기대",
+      "en": "Expectation",
+      "color": "green"
+    },
+    "1180": {
+      "ko": "방황",
+      "en": "Wanderer",
+      "color": "blue"
+    },
+    "1200": {
+      "ko": "일탈",
+      "en": "Deviation",
+      "color": "red"
+    },
+    "1220": {
+      "ko": "갈증",
+      "en": "Thirst",
+      "color": "green"
+    },
+    "1240": {
+      "ko": "성실",
+      "en": "Sincerity",
+      "color": "blue"
+    },
+    "1260": {
+      "ko": "결의",
+      "en": "Valor",
+      "color": "red"
+    },
+    "1280": {
+      "ko": "고양",
+      "en": "Elevation",
+      "color": "green"
+    },
+    "1300": {
+      "ko": "기백",
+      "en": "Force",
+      "color": "blue"
+    },
+    "1320": {
+      "ko": "환상",
+      "en": "Illusion",
+      "color": "red"
+    },
+    "1340": {
+      "ko": "회의",
+      "en": "Skepticism",
+      "color": "green"
+    },
+    "1360": {
+      "ko": "허무",
+      "en": "Emptiness",
+      "color": "blue"
+    },
+    "1380": {
+      "ko": "집착",
+      "en": "Obsession",
+      "color": "red"
+    },
+    "1400": {
+      "ko": "여운",
+      "en": "Afterglow",
+      "color": "green"
+    },
+    "1420": {
+      "ko": "정적",
+      "en": "Serenity",
+      "color": "blue"
+    },
+    "1440": {
+      "ko": "애상",
+      "en": "Sorrow",
+      "color": "red"
+    },
+    "1460": {
+      "ko": "영원",
+      "en": "Eternity",
+      "color": "green"
+    },
+    "1480": {
+      "ko": "고결",
+      "en": "Sanctitude",
+      "color": "blue"
+    },
+    "1500": {
+      "ko": "경험",
+      "en": "Experience",
+      "color": "red"
+    },
+    "1520": {
+      "ko": "독립",
+      "en": "Independence",
+      "color": "green"
+    },
+    "1540": {
+      "ko": "영감",
+      "en": "Inspiration",
+      "color": "blue"
+    },
+    "1560": {
+      "ko": "몽환",
+      "en": "Phantasma",
+      "color": "red"
+    },
+    "1580": {
+      "ko": "집념",
+      "en": "Devotion",
+      "color": "green"
+    },
+    "1600": {
+      "ko": "냉철",
+      "en": "Composure",
+      "color": "blue"
+    },
+    "1620": {
+      "ko": "설렘",
+      "en": "Flutter",
+      "color": "red"
+    },
+    "1640": {
+      "ko": "만족",
+      "en": "Content",
+      "color": "green"
+    },
+    "1660": {
+      "ko": "잔향",
+      "en": "Echo",
+      "color": "blue"
+    },
+    "1680": {
+      "ko": "전조",
+      "en": "Omen",
+      "color": "red"
+    },
+    "1700": {
+      "ko": "정화",
+      "en": "Purification",
+      "color": "green"
+    },
+    "1720": {
+      "ko": "투영",
+      "en": "Projection",
+      "color": "blue"
+    },
+    "1740": {
+      "ko": "재회",
+      "en": "Reunion",
+      "color": "red"
+    },
+    "1760": {
+      "ko": "절제",
+      "en": "Temperance",
+      "color": "green"
+    },
+    "1780": {
+      "ko": "향수",
+      "en": "Nostalgia",
+      "color": "blue"
+    },
+    "1800": {
+      "ko": "안식",
+      "en": "Tranquility",
+      "color": "red"
+    },
+    "1820": {
+      "ko": "숭고",
+      "en": "Sublime",
+      "color": "green"
+    },
+    "1840": {
+      "ko": "적막",
+      "en": "Silence 1840",
+      "color": "blue"
+    },
+    "1860": {
+      "ko": "갈등",
+      "en": "Conflict",
+      "color": "red"
+    },
+    "1880": {
+      "ko": "태평",
+      "en": "Carefree",
+      "color": "green"
+    }
+  }
+});
+for(const group of Object.values(gameGlossary)){for(const value of Object.values(group))if(typeof value==='object')Object.freeze(value);Object.freeze(group);}
+const gameMessages=Object.assign({},gameGlossary.skills,gameGlossary.passives,gameGlossary.spirits,gameGlossary.content);
+for(const [ko,en] of Object.entries(gameMessages))if(ko.includes(' '))gameMessages[ko.replace(/\s+/g,'')]=en;
 const messages=Object.freeze({
   "슬키지지": "SLGG",
   "성장 플래너 · V1.5 DEV": "Growth Planner · V1.6 DEV",
@@ -360,10 +963,11 @@ const messages=Object.freeze({
   "엘든우드": "Eldenwood",
   "블리츠골드": "Blitz Gold",
   "오로라이트": "Aurorite",
-  "크림슨나이트": "Crimson Knight"
+  "크림슨나이트": "Crimson Knight",
+  ...gameMessages
 });
 const aliases=Object.freeze({
-'foc':'순환의숲','forest of circulation':'순환의숲','fountain of circulation':'순환의샘',
+'afs':'화염베기','ahfs':'연옥화염베기','awakened flame slash':'화염베기','awakened hellfire slash':'연옥화염베기','herh':'헤르','attribute stones':'속성석','element stones':'속성석','slgg thunder god':'뇌신','lightning body':'뇌신','hi-ku-na':'히쿠나','pe-po-ru':'페포르','foc':'순환의숲','forest of circulation':'순환의숲','fountain of circulation':'순환의샘',
 'farm':'자사','farming':'자사','push':'등반','stage pushing':'등반','promo':'승급','promotion':'승급',
 'build':'덱','builds':'덱','decks':'덱','deck':'덱','spirit':'정령','spirits':'정령','familiar':'사역마','familiars':'사역마',
 'sw':'소울웨폰','immo':'불멸','sm':'스킬 마스터리','ds':'회심의 일격','rl':'적뢰','ls':'뇌격',
@@ -399,7 +1003,9 @@ function translateKo(s){
  }
  return en?str.replace(key,en):str;
 }
-const api={messages,aliases,queryToKo,searchMatches,translateKo};
+function soulWeaponName(stage,language='en'){const item=gameGlossary.soulWeapons[stage];return item?(language==='en'?item.en:item.ko):null;}
+function familiarName(name,language='en'){return language==='en'?(Object.hasOwn(gameGlossary.familiars,name)?gameGlossary.familiars[name]:name):name;}
+const api={messages,aliases,gameGlossary,soulWeaponName,familiarName,queryToKo,searchMatches,translateKo};
 if(typeof module==='object'&&module.exports)module.exports=api;
 if(!root||!root.document)return;
 const doc=root.document,key='slgg-language';
@@ -415,10 +1021,12 @@ let observer,scheduled=false,roots=new Set();
 const t=s=>lang==='en'?translateKo(s):String(s??'');
 function translateText(n){
  const parent=n.parentElement;
- if(!parent||!parent.closest(scope)||parent.closest(excluded))return;
+ if(!parent||!parent.closest(scope))return;
+ const familiarOption=parent.matches('.fw-owned select[id^="famSlot"] option[value]')&&/^\d+$/.test(parent.value);
+ if(parent.closest(excluded)&&!familiarOption)return;
  const current=n.nodeValue,prev=textState.get(n);
  const original=prev&&prev.rendered===current?prev.original:current;
- const rendered=t(original);
+ const rendered=lang==='en'&&parent.matches('.fam-visual-unit b, .fw-owned select[id^="famSlot"] option[value]')?familiarName(original):t(original);
  if(rendered!==current)n.nodeValue=rendered;
  if(rendered!==original){textState.set(n,{original,rendered});translatedNodes.add(n);}
  else {textState.delete(n);translatedNodes.delete(n);}
