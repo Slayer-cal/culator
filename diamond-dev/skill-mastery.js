@@ -47,7 +47,7 @@ let skillQuestIndex=0,skillQuestLevels=Array(skillQuestNames.length).fill('');
 function skillQuestArt(i){const a=(window.SlayerQuestSkills||[]).find(x=>x.name===skillQuestArtKeys[i]);return a?.data?'<img class="sm-passive-icon" src="'+esc(a.data)+'" alt="'+esc(skillQuestNames[i])+'">':''}
 function skillQuestGain(q){return q[3].every(i=>skillQuestLevels[i]!=='')?Math.max(0,q[1]-Math.min(...q[3].map(i=>num(skillQuestLevels[i],q[1]))))*q[2]:null}
 const growthLimits={};
-const growthGrades=['미보유','영웅','전설','신화','불멸','고대'];
+const growthGrades=['미보유','전설','신화','불멸','고대'];
 function growthControl(k,i,max){const key=k+':'+i,x=growthLimits[key]||{},mode=x.mode||'auto';return '<details class="sm-growth-control" data-mode="'+mode+'"'+(mode!=='auto'?' open':'')+'><summary aria-label="성장 제한">🔒 성장 제한</summary><select aria-label="성장 방식" data-key="gm:'+key+'">'+[['auto','자동 추천'],['exclude','성장 제외'],['limit','상한 설정']].map(([v,n])=>opt(v,n,mode===v)).join('')+'</select><div class="sm-growth-cap">'+(k==='sa'?'<select aria-label="최대 등급" data-key="gc:'+key+'">'+growthGrades.map((n,j)=>opt(j,n,String(x.cap??max)===String(j))).join('')+'</select>':'<input aria-label="최대 강화 레벨" type="number" min="0" max="'+max+'" data-key="gc:'+key+'" value="'+num(x.cap??max,max)+'">')+'</div></details>'}
 function growthCap(base,max,x){if(base===null)return null;if(x?.mode==='exclude')return base;if(x?.mode==='limit')return Math.max(base,Math.min(max,num(x.cap??max)));return Math.max(base,max)}
 let compTab=0,skillTab=0,simTab=0,routeMode='fast',rates=[10000,10000,10000,10000],simTargets=Array(36).fill('');
@@ -164,7 +164,7 @@ function render(){const body=d.querySelector('.sm-body');d.dataset.ceMode=compan
  html+='<div class="sm-source-tabs">'+[['skill','스킬'],['spirit','정령'],['fam','사역마'],['comp','동료']].map(([k,n])=>'<button type="button" data-sm-source="'+k+'" aria-pressed="'+(activeSource===k)+'">'+n+'</button>').join('')+'</div>';
  for(const [k,n] of [['skill','스킬'],['spirit','정령'],['fam','사역마'],['comp','동료']]){if(activeSource!==k)continue;html+='<h4 class="sm-source-title">'+n+'</h4>';
  if(k==='skill')html+=skillQuestInput();
- if(k==='spirit')html+='<p>목표: 고대 · 스킬 5각</p><div class="sm-source-bulk">'+bulkSource('sa','등급 일괄 설정',['영웅','전설','신화','불멸','고대'].map(v=>[v,v]))+bulkSource('sb','스킬 각성 일괄 설정',Array.from({length:5},(_,i)=>[i+1,(i+1)+'각']))+'</div><div class="sm-compact-grid sm-source-compact">'+spirits.map((n,i)=>sourceCompact('sa',i,n)).join('')+'</div>';
+ if(k==='spirit')html+='<p>목표: 고대 · 스킬 5각</p><div class="sm-source-bulk">'+bulkSource('sa','등급 일괄 설정',['전설','신화','불멸','고대'].map(v=>[v,v]))+bulkSource('sb','스킬 각성 일괄 설정',Array.from({length:5},(_,i)=>[i+1,(i+1)+'각']))+'</div><div class="sm-compact-grid sm-source-compact">'+spirits.map((n,i)=>sourceCompact('sa',i,n)).join('')+'</div>';
  if(k==='fam')html+='<p>목표: 9성</p><div class="sm-source-bulk">'+bulkSource('fa','성급 일괄 설정',Array.from({length:9},(_,i)=>[i+1,(i+1)+'성']))+'</div><div class="sm-compact-grid sm-source-compact">'+fam.map((n,i)=>sourceCompact('fa',i,n)).join('')+'</div>';
  if(k==='comp'){html+=companionInput()}
  }}
