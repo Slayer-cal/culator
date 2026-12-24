@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');const m=require('./runtime.js');
+const inputs={'FoC':'순환의숲','Forest of Circulation':'순환의숲','Fountain of Circulation':'순환의샘','Skill Mastery':'스킬 마스터리','Rave':'레이브','Dark Nox':'다크녹스','RL':'적뢰','PROMO':'승급','farming':'자사','블랙오브':'블랙오브'};
+for(const [a,b] of Object.entries(inputs))assert.equal(m.queryToKo(a),b,a);
+assert(m.searchMatches('순환의 숲 추천 덱','FoC'));
+assert(m.searchMatches('스킬 마스터리','Skill Mastery'));
+assert(m.searchMatches('정령 계산기','Spirit Calculator'));
+assert.equal(m.translateKo('현재 보유 다이아'),'Current Diamonds');
+assert.equal(m.translateKo('31일'),'31 days');
+assert.equal(m.translateKo('‘FoC’ 검색 결과 4개 · 관련도순'),'“FoC” · 4 results · Relevance');
+assert.equal(m.translateKo('미확인 문구'),'미확인 문구');
+assert.equal(m.translateKo('  닫기  '),'  Close  ');
+console.log('i18n: 18 assertions passed');
