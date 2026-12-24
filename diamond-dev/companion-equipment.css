@@ -27,3 +27,5 @@
 /* Optical alignment for smaller wind and water sprites */
 #slggSkillMastery img.ce-resource:is([src*="stone-wind.png"],[src*="stone-water.png"]),#slggSkillMastery img.sm-resource-icon:is([src*="stone-wind.png"],[src*="stone-water.png"]){transform:scale(1.18);transform-origin:center;}
 #slggSkillMastery .sm-quick-description{margin:8px 0 14px;line-height:1.5}
+
+#slggSkillMastery .ce .ce-card{gap:9px;padding:14px 5px!important;align-content:start}#slggSkillMastery .ce .ce-card>b{font-size:19px;margin:3px 0 5px}#slggSkillMastery .ce .ce-card>.ce-current,#slggSkillMastery .ce .ce-card>.ce-target{display:grid;justify-items:center;gap:4px;width:100%;font-size:16px;line-height:1.35}#slggSkillMastery .ce .ce-card>.ce-current{color:var(--ce-accent)}#slggSkillMastery .ce .ce-card>.ce-target{color:#c6a66b;border-top:1px solid var(--line);padding-top:9px}#slggSkillMastery .ce .ce-card :is(.ce-current,.ce-target)>small{font-size:12px;color:var(--e-text,var(--ink));opacity:.8;font-weight:500}@media(max-width:520px){#slggSkillMastery .ce .ce-card>b{font-size:17px}#slggSkillMastery .ce .ce-card>:is(.ce-current,.ce-target){font-size:13px}}
