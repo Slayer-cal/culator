@@ -36,7 +36,7 @@ const field=(title,key,value,max,min=0)=>'<label>'+title+'<input type="number" i
 const row=(n,v)=>'<div class="sm-row"><span>'+n+'</span><b>'+v+'</b></div>';
 const opt=(v,t,on)=>'<option value="'+v+'" '+(on?'selected':'')+'>'+t+'</option>';
 const selects=()=>Object.entries(DATA.nodes).flatMap(([p,ns])=>+p<page?[]:ns.filter(n=>/^Awaken [123]/.test(n[1])).map(n=>[p+':'+n[0],p+'페이지 · '+label(n)])).concat([[page+':0','현재 페이지 완료']]);
-function passiveArt(i){const name=passiveNames[Math.floor(i/9)][i%9];return '<img class="sm-passive-icon" src="assets/companion/'+encodeURIComponent(name)+'.webp" alt="'+esc(name)+'" loading="lazy">'}
+function passiveArt(i){const name=passiveNames[Math.floor(i/9)][i%9];return '<img class="sm-passive-icon" src="/diamond-dev/assets/companion/'+encodeURIComponent(name)+'.webp" alt="'+esc(name)+'" loading="lazy">'}
 function bulkSource(k,title,values){if(['sa','sb','fa'].includes(k))return sourceButtons(k,'all',title,values,null);return '<label>'+title+'<select data-sm-source-bulk="'+k+'">'+opt('','일괄 선택',true)+values.map(([v,n])=>opt(v,n,false)).join('')+'</select></label>'}
 function sourceSelect(title,key,value,max,star=false){return '<label>'+title+'<select data-key="'+key+'">'+opt('',key.startsWith('ft')||key.startsWith('st')||key.startsWith('su')?'유지':'미입력',value==='')+Array.from({length:max+1},(_,i)=>opt(i,star?(i===0?'미보유':i+'성'):i+'단계',String(value)===String(i))).join('')+'</select></label>'}
 const famSlugs=['a','ru','ti','ku','hi','po','je','na','pe','sha','mus','rion'];
