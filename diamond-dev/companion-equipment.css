@@ -20,3 +20,6 @@
 @media(max-width:520px){#slggSkillMastery .ce .ce-card small{font-size:13px}#slggSkillMastery .ce .ce-art{width:50px;height:50px;font-size:32px}.ce-top-actions button{font-size:12px;padding:8px;white-space:nowrap}.ce-preamble{flex-wrap:wrap}.ce-top-actions{display:flex;align-items:center}.ce-res-line>span{font-size:12px}}
 
 .ce .ce-preview{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ce .ce-preview-cell{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--e-edge,#7775);border-radius:10px;min-width:0}.ce .ce-preview-cell small{display:flex;align-items:center;gap:5px;font-size:13px}.ce .ce-preview-cell strong{font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.ce .ce-art svg{width:28px;height:28px}
+
+/* Shared resource label sizing */
+#slggSkillMastery .ce .ce-resource{width:24px!important;height:24px!important;object-fit:contain;vertical-align:middle;flex:none;margin:0 8px 0 0;background:transparent!important;border:0!important;box-shadow:none!important}#slggSkillMastery .sm-resource-icon{width:24px!important;height:24px!important;object-fit:contain;vertical-align:middle;flex:none;background:transparent!important;border:0!important;box-shadow:none!important}#slggSkillMastery .sm-quick-totals .sm-resource-icon{width:24px!important;height:24px!important}
