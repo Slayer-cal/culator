@@ -35,4 +35,4 @@ const html=fs.readFileSync(require('node:path').join(__dirname,'../soul-weapon.h
 const data=JSON.parse(html.match(/<script[^>]*id=["']weaponData["'][^>]*>([\s\S]*?)<\/script>/)[1]);
 assert.equal(data.length,91);
 for(const w of data){const term=g.soulWeapons[w.stage];assert.equal(term.ko,w.name);assert.equal(term.color,w.color);assert.equal(m.soulWeaponName(w.stage),term.en);}
-console.log('i18n: existing assertions, 130 glossary labels, 12 familiar IDs, 91 weapon stage/color records and alias/collision assertions passed');
+console.log('i18n: existing assertions, 118 glossary labels, 12 familiar IDs, 91 weapon stage/color records and alias/collision assertions passed');
