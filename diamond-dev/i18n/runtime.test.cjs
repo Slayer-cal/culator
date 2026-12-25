@@ -36,3 +36,25 @@ const data=JSON.parse(html.match(/<script[^>]*id=["']weaponData["'][^>]*>([\s\S]
 assert.equal(data.length,91);
 for(const w of data){const term=g.soulWeapons[w.stage];assert.equal(term.ko,w.name);assert.equal(term.color,w.color);assert.equal(m.soulWeaponName(w.stage),term.en);}
 console.log('i18n: existing assertions, 118 glossary labels, 12 familiar IDs, 91 weapon stage/color records and alias/collision assertions passed');
+
+// Expansion: labels, full FAQ text, exact numeric templates, search and unknown-string fallback.
+for(const [ko,en] of [
+ ['19개 카테고리 · 66개 질문','19 categories · 66 questions'],
+ ['전체 66개 질문 보기 ›','View all 66 questions ›'],
+ ['3일 5시간','3d 5h'],
+ ['7성','7★'],
+ ['125,000원','₩125,000'],
+ ['현재 보유 사역마를 입력해 주세요.','Enter your currently owned Familiars.'],
+ ['소울웨폰 순서가 어떻게 되나요?','Which Soul Weapons should I make in order?'],
+ ['18자사','18-Mob Farming'],
+ ['4자사','4-Mob Farming'],
+ ['암호가 올바르지 않습니다.','Incorrect password.'],
+ ['수집되지 않은 사용자 문장','수집되지 않은 사용자 문장']
+])assert.equal(m.translateKo(ko),en,ko);
+assert(m.searchMatches('골드 강화 순서가 어떻게 되나요?','upgrade gold stats'));
+assert(m.searchMatches('순환의 숲 추천 덱','FoC'));
+assert(!m.searchMatches('순환의 숲','Fountain of Circulation'));
+assert.equal(m.translateKo('나'),'나');
+assert.equal(m.soulWeaponName(540),'Grit');
+assert.equal(m.translateKo('투지'),'Fortitude');
+console.log('Expanded UI tests passed:',Object.keys(m.messages).length,'translation keys.');
