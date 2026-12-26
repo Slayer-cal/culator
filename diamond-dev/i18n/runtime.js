@@ -1,4 +1,4 @@
-/* SLGG V1.6 DEV — presentation dictionary. Korean remains the canonical data language.
+/* SLGG V1.7 DEV — presentation dictionary. Korean remains the canonical data language.
    Sources and verification status: i18n/README.md. */
 (function(root){
 'use strict';
@@ -606,7 +606,7 @@ for(const group of Object.values(gameGlossary)){for(const value of Object.values
 const gameMessages=Object.assign({},gameGlossary.skills,gameGlossary.passives,gameGlossary.spirits,gameGlossary.content);
 for(const [ko,en] of Object.entries(gameMessages))if(ko.includes(' '))gameMessages[ko.replace(/\s+/g,'')]=en;
 const uiMessages=Object.freeze({
-  "슬키지지 SLGG | 성장 플래너 · V1.6 DEV": "SLGG | Slayer Legend Growth Planner · V1.6 DEV",
+  "슬키지지 SLGG | 성장 플래너 · V1.7 DEV": "SLGG | Slayer Legend Growth Planner · V1.7 DEV",
   "개발자 사이트 인증": "Developer access",
   "암호 입력": "Enter password",
   "V1.3 개발자용 · 테스트 데이터 전용 · 라이브 V1.2와 저장 공간 분리": "V1.3 developer build · Test data only · Storage separate from live V1.2",
@@ -2145,8 +2145,8 @@ const uiMessages=Object.freeze({
 });
 const coreMessages=Object.freeze({
   "슬키지지": "SLGG",
-  "성장 플래너 · V1.5 DEV": "Growth Planner · V1.6 DEV",
-  "성장 플래너 · V1.6 DEV": "Growth Planner · V1.6 DEV",
+  "성장 플래너 · V1.5 DEV": "Growth Planner · V1.7 DEV",
+  "성장 플래너 · V1.7 DEV": "Growth Planner · V1.7 DEV",
   "성장 플래너": "Growth Planner",
   "홈": "Home",
   "성장 도우미": "Growth Tools",
@@ -2504,7 +2504,54 @@ const coreMessages=Object.freeze({
   "크림슨나이트": "Crimson Knight",
   ...gameMessages
 });
-const messages=Object.freeze({...coreMessages,...uiMessages,...gameMessages});
+const messages=Object.freeze({
+"성장 단계 변경":"Change experience level",
+"슬레이어님은 지금 어떤 단계에 계신가요?":"Where are you in your Slayer journey?",
+"성장 단계에 맞는 가이드와 기능을 안내해 드릴게요.":"We'll recommend guides and tools for your experience.",
+"이제 막 시작했어요":"I've just started",
+"기본적인 플레이는 할 줄 알아요":"I know the basics",
+"더 효율적으로 성장하고 싶어요":"I want to grow more efficiently",
+"기본 성장 순서와 필수 정보를 알아보고 싶어요.":"I want to learn the basics and essential tips.",
+"다음 승급과 재화 투자 방향이 궁금해요.":"I want to plan my next promotion and investments.",
+"계산기와 성장 효율 분석을 활용하고 싶어요.":"I want to use calculators and optimize growth.",
+"성장 단계는 언제든 변경할 수 있어요.":"You can change your experience level anytime.",
+"직접 둘러볼게요":"I'll explore on my own",
+"맞춤 성장 안내":"Personalized growth guidance",
+"성장 단계 선택하기":"Choose your experience",
+"성장 가이드 시작하기":"Start growth guide",
+"나의 성장 목표 확인하기":"View my growth goals",
+"성장 도우미 열기":"Open growth tools",
+"성장 가이드 보기":"View growth guide",
+"처음이라면 여기서 시작해요":"Start here if you're new",
+"다음 성장 목표를 찾아볼까요?":"Find your next growth goal",
+"성장 효율을 높여볼까요?":"Optimize your growth",
+"지금 해야 할 일부터 차근차근 확인해요.":"Take your next steps one at a time.",
+"다음 승급 목표와 필요한 공략을 확인해요.":"Find your next promotion and useful guides.",
+"성장 비용과 재화 수급을 확인해 보세요.":"Review growth costs and resource income.",
+"무엇부터 시작할지 모르겠나요?":"Not sure where to start?",
+"슬레이어님에게 맞는 기능을 안내해 드릴게요.":"We'll help you find the right tools.",
+"나의 성장 가이드":"My growth guide",
+"전체 성장 과정":"All growth stages",
+"현재 승급 등급":"Current promotion",
+"승급을 선택해도 기존 완료 기록은 바뀌지 않아요.":"Choosing a promotion won't change your completion history.",
+"아직 승급하지 않았어요":"Not promoted yet",
+"현재 위치에 맞는 성장 방법부터 확인해요.":"Find growth guidance for your current stage.",
+"필수 주의사항 및 시작 팁":"Essential warnings and tips",
+"다음 성장 목표":"Next growth goal",
+"이 단계에서 자주 묻는 질문":"Frequently asked questions at this stage",
+"관련 질문 더 보기":"More related questions",
+"전체 FAQ 검색":"Search all FAQs",
+"승급별 공략":"Promotion guides",
+"원하는 승급의 공략을 자유롭게 확인해요.":"Browse any promotion guide.",
+"모든 성장 단계로 이동":"Browse all growth steps",
+"← 이전 목표":"← Previous goal",
+"다음 목표 미리 보기 →":"Preview next goal →",
+"다음 성장 목표 보기":"View next growth goal",
+"현재 승급 · 다음 목표 · 관련 질문":"Current promotion · Next goal · FAQs",
+"166스테이지 이전에는 10시간 오프라인 보상을 활용하세요. 스킬 칸은 에메랄드로 열지 마세요.":"Before Stage 166, use 10-hour offline rewards. Do not unlock skill slots with emeralds.",
+"중급자":"Intermediate",
+"고급자":"Advanced",
+...coreMessages,...uiMessages,...gameMessages});
 const aliases=Object.freeze({
 'afs':'화염베기','ahfs':'연옥화염베기','awakened flame slash':'화염베기','awakened hellfire slash':'연옥화염베기','herh':'헤르','attribute stones':'속성석','element stones':'속성석','slgg thunder god':'뇌신','lightning body':'뇌신','hi-ku-na':'히쿠나','pe-po-ru':'페포르','foc':'순환의숲','forest of circulation':'순환의숲','fountain of circulation':'순환의샘',
 'farm':'자사','farming':'자사','push':'등반','stage pushing':'등반','promo':'승급','promotion':'승급',
@@ -2587,7 +2634,7 @@ let lang='ko';
 try{lang=localStorage.getItem(key)||(/^ko(?:-|$)/i.test(navigator.language)?'ko':'en');}catch{}
 if(lang!=='en')lang='ko';
 const standalone=doc.documentElement.hasAttribute('data-slgg-i18n-page');
-const scope=standalone?'body':'body>header, #devAccessGate, #releaseDialog, #formulaDialog, #incomeSettings, #fixedIncomeDialog, #quickGoalDialog, #manualRoadDialog, #questDialog, #qtMineWarning, #qtScrollReminder, #qtSkillDialog, #slayerHelpCenter, #slayerHelpDialog, #slayerTour, #careerGuideDialog, #slggInstallDialog, #slggEventLastDay, #settingGuideHub, #growthHub, #plannerHome, #lobbyGrowth, #summonLevelWorkspace, #famSimWorkspace, #blackOrbWorkspace, #combatWorkspace, #featherWorkspace, #soulWorkspace, #communityLinks, #slgg-visitor-stats, #seasonDeckNotice, #rookieGuides, #plannerDialog, #slggSearchBand, #slggPlatformNav, #slggMobileMenu, #slggSettingsDialog, #slggEntryGreeting, #slggPlatformWelcome, #slggHomeGuideGroup, #slggCHighlights, #slggHomeFAQ, #calculatorWorkspace, #lobbyGrowth, #growthManagement, #masterExplorer, #sgResult, #tabs, #form, #result, #resultContent, #spiritResultDialog, #slggSkillMastery, .slgg-recent-calcs, #calculatorMain .main-category-tabs, #calculatorMain .chooser-heading, #calculatorMain .c-workspace-head';
+const scope=standalone?'body':'body>header, #devAccessGate, #releaseDialog, #formulaDialog, #incomeSettings, #fixedIncomeDialog, #quickGoalDialog, #manualRoadDialog, #questDialog, #qtMineWarning, #qtScrollReminder, #qtSkillDialog, #slayerHelpCenter, #slayerHelpDialog, #slayerTour, #careerGuideDialog, #slggInstallDialog, #slggGrowthProfileDialog, #slggEventLastDay, #settingGuideHub, #growthHub, #plannerHome, #lobbyGrowth, #summonLevelWorkspace, #famSimWorkspace, #blackOrbWorkspace, #combatWorkspace, #featherWorkspace, #soulWorkspace, #communityLinks, #slgg-visitor-stats, #seasonDeckNotice, #rookieGuides, #plannerDialog, #slggSearchBand, #slggPlatformNav, #slggMobileMenu, #slggSettingsDialog, #slggEntryGreeting, #slggPlatformWelcome, #slggHomeGuideGroup, #slggCHighlights, #slggHomeFAQ, #calculatorWorkspace, #lobbyGrowth, #growthManagement, #masterExplorer, #sgResult, #tabs, #form, #result, #resultContent, #spiritResultDialog, #slggSkillMastery, .slgg-recent-calcs, #calculatorMain .main-category-tabs, #calculatorMain .chooser-heading, #calculatorMain .c-workspace-head';
 const excluded='script,style,textarea,input,option,select,svg,canvas,[contenteditable], [data-slgg-no-translate], .ss-suggestion, .ss-recent-item, .ss-filters, .ss-result, #slggPlatformCommunity, #posts, #readerContent, #noticeList, #manageRows, #editorPreview, #richContent, .rich-content, .formatted-body, .post-body, .post-title, .user-content, .guild-card, .deck-user-title, .deck-user-note';
 const attributes=['placeholder','title','aria-label'];
 const textState=new WeakMap(),attrState=new WeakMap();
@@ -2646,7 +2693,7 @@ function setLanguage(next,persist=true){
  if(persist)try{localStorage.setItem(key,lang);}catch{}
  doc.documentElement.lang=lang;
  doc.documentElement.dataset.slggLanguage=lang;
- doc.title=lang==='en'?(standalone?translateKo(titleKo):'SLGG | Slayer Legend Growth Planner · V1.6 DEV'):titleKo.replace('V1.5','V1.6');
+ doc.title=lang==='en'?(standalone?translateKo(titleKo):'SLGG | Slayer Legend Growth Planner · V1.7 DEV'):titleKo.replace('V1.5','V1.6');
  if(lang==='ko')restore();else for(const el of doc.querySelectorAll(scope))if(!el.parentElement?.closest(scope))scan(el);
  const group=doc.getElementById('slggLanguageToggle');
  if(group){group.setAttribute('aria-label',lang==='en'?'Language':'언어');for(const b of group.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));}
