@@ -26,7 +26,7 @@ else if(x.q==='소울웨폰 순서가 어떻게 되나요?'){sequence(['긍지',
 else if(x.q==='황금 열쇠로 뭐 사요?'){sequence(['헌터 지원 상자','속성석','다이아 상자','에메랄드']);}
 else if(x.q==='패키지 효율 뭐가 좋나요?'){sequence(['시간제','이벤트','스테이지','일간·주간·월간','깡다']);line('TIP: 재화 상점 하단에서 다이스로 에메랄드 200 × 5를 교환할 수 있어요.','faq-explanation');}
 else if(emphasis[x.q]){line(emphasis[x.q][0],'faq-key');if(emphasis[x.q][1])line(emphasis[x.q][1],'faq-explanation');}
-else if(x.q==='소울웨폰 각인 어떻게 껴요?'){line(x.a,'faq-plain');const img=document.createElement('img');img.src='/diamond/assets/soul-weapon/soul-weapon-engraving-guide.webp';img.alt='소울웨폰 제작, 각인 및 카오스 소울 수확 안내';img.loading='lazy';img.style.cssText='display:block;width:100%;height:auto;margin-top:12px;border-radius:8px';img.onerror=()=>{img.hidden=true};box.append(img);} else line(x.a,x.w?'faq-key':'faq-plain');
+else if(x.q==='소울웨폰 각인 어떻게 껴요?'){line(x.a,'faq-plain');const link=document.createElement('a');link.href='./soul-weapon.html?gemGuide=1';link.textContent='소울웨폰 젬 장착 가이드 ›';link.style.cssText='display:inline-block;margin-top:10px;font-weight:700';box.append(link);} else line(x.a,x.w?'faq-key':'faq-plain');
 return box;}
 function mount(){const welcome=document.getElementById('slggPlatformWelcome');if(!welcome||document.getElementById('slggHomeFAQ'))return false;
 const root=document.createElement('section');root.id='slggHomeFAQ';root.setAttribute('aria-labelledby','slggFaqTitle');
