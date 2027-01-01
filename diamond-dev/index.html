@@ -4942,19 +4942,15 @@ if(settings){
  const desc=document.createElement('small');desc.textContent='추천 덱 · 승급별 덱 편집 테스트';label.append(title,desc);
  const arrow=document.createElement('span');arrow.setAttribute('aria-hidden','true');arrow.textContent='›';admin.append(label,arrow);
  settings.querySelector('.settings-list')?.append(admin);
- let pending=null;
- admin.onclick=()=>{
-  settings.close();
-  if(pending){frame.removeEventListener('load',pending);pending=null;}
-  if(main.dataset.section!=='guideWorkspace'||main.dataset.guideRoute!=='recommendDeck')openGuide('recommendDeck');
-  const expected=frame.dataset.requestedUrl;
-  const launch=()=>{
-   pending=null;
-   if(main.dataset.section==='guideWorkspace'&&main.dataset.guideRoute==='recommendDeck'&&frame.dataset.requestedUrl===expected)frame.contentWindow?.postMessage({type:'slgg-deck-admin-open'},location.origin);
-  };
-  if(frame.contentDocument?.readyState==='complete'&&frame.contentDocument.URL===expected)launch();
-  else{pending=launch;frame.addEventListener('load',launch,{once:true});}
- };
+ const login=document.createElement('dialog');login.style.cssText='width:min(1100px,calc(100vw - 24px));height:min(820px,calc(100dvh - 24px));padding:12px;border:1px solid #75674f;border-radius:12px;box-sizing:border-box;background:#15191f;color:#eee';
+ const bar=document.createElement('div');bar.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px';const heading=document.createElement('strong');heading.textContent='관리자 로그인';const close=document.createElement('button');close.type='button';close.textContent='닫기';close.onclick=()=>login.close();bar.append(heading,close);
+ const authFrame=document.createElement('iframe');authFrame.title='관리자 로그인';authFrame.style.cssText='width:100%;height:calc(100% - 48px);border:0;border-radius:8px';const authUrl=new URL("./academy/admin-deck-preview.html",location.href);let authenticated=false;
+ login.append(bar,authFrame);document.body.append(login);
+ const sync=()=>frame.contentWindow?.postMessage({type:'slgg-parent-admin-state',authenticated},location.origin);
+ frame.addEventListener('load',sync);
+ window.addEventListener('message',e=>{if(e.source===frame.contentWindow&&e.origin===location.origin&&e.data?.type==='slgg-parent-admin-query'){sync();return}if(e.source!==authFrame.contentWindow||e.origin!==authUrl.origin)return;if(e.data?.type==='slgg-deck-authenticated'||e.data?.type==='slgg-deck-locked'){authenticated=e.data.type==='slgg-deck-authenticated';title.textContent=authenticated?'관리자 로그인됨':'관리자 로그인';sync();if(authenticated&&login.open)login.close();}});
+ admin.onclick=()=>{settings.close();if(!authFrame.getAttribute('src'))authFrame.src=authUrl.href;login.showModal();};
+
 }
 
 const quest=by('questDialog');if(quest){main.append(quest);quest.classList.add('c-inline-quest');by('qtClose').hidden=true;by('qtClose').textContent='홈으로';by('qtClose').setAttribute('aria-label','홈으로 돌아가기');by('qtClose').onclick=()=>invoke('home')}
