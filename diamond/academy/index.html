@@ -569,11 +569,15 @@ async function exportDeckImage(card){const button=card.querySelector('.deck-expo
 async function refreshGuideDeckRows(){const seq=++guideDeckRequest;try{const r=await fetch("https://slayer-api.hyoseung65.workers.dev/api/v1/guide-decks",{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(8000)});if(!r.ok)return false;const d=await r.json();if(!d.ok||!Array.isArray(d.decks) )return false;const valid=d.decks.filter(x=>Array.isArray(x)&&typeof x[0]==="string"&&typeof x[1]==="string"&&Number.isInteger(x[2])&&x[2]>=5&&x[2]<=10&&typeof x[3]==="string"&&x[3].length===x[2]&&[...x[3]].every(k=>Object.hasOwn(deckGuideNames,k)));if(d.decks.length&&!valid.length)return false;if(valid.length!==d.decks.length)console.warn("SLGG: incompatible guide decks skipped",d.decks.length-valid.length);if(seq!==guideDeckRequest)return false;const changed=JSON.stringify(currentGuideDeckRows())!==JSON.stringify(valid)||JSON.stringify(promotionDeckRows)!==JSON.stringify(Array.isArray(d.promotionDecks)?d.promotionDecks.filter(validPromotionDeck):[]);guideDeckRemote=valid;promotionDeckRows=Array.isArray(d.promotionDecks)?d.promotionDecks.filter(validPromotionDeck):[];return changed}catch{return false}}
 const farmDeckTabs=['자동사냥[4자사]','자동사냥[18자사]'];
 function deckCategories(row){if(farmDeckTabs.includes(row[0]))return [row[0]];if(row[0]!=='자동사냥')return [row[0]];const title=row[1].replace(/\s/g,'');const four=/(?:^|[^0-9])4자사/.test(title),eighteen=/(?:^|[^0-9])18자사/.test(title);return four||eighteen?farmDeckTabs.filter((_,i)=>i===0?four:eighteen):row[2]<=6?farmDeckTabs:[];}
+let slggParentAdmin=false;
+window.addEventListener('message',e=>{if(e.source!==window.parent||e.origin!==location.origin||e.data?.type!=='slgg-parent-admin-state')return;slggParentAdmin=e.data.authenticated===true;document.documentElement.classList.toggle('slgg-admin-authenticated',slggParentAdmin);});
+if(window.parent!==window)window.parent.postMessage({type:'slgg-parent-admin-query'},location.origin);
+const slggAdminStyle=document.createElement('style');slggAdminStyle.textContent='html:not(.slgg-admin-authenticated) .promotion-deck-edit,html:not(.slgg-admin-authenticated) .promotion-deck-tools,html:not(.slgg-admin-authenticated) .promotion-copy-tools{display:none!important}';document.head.append(slggAdminStyle);
 function createGuideDeckEditor(controls,list,fill,refresh,rank=null){
  const preview=location.pathname.includes('/diamond-dev/');
  const url=preview?new URL('admin-deck-preview.html',location.href):new URL('https://slayer-api.hyoseung65.workers.dev/admin/decks-embedded');
  const expectedOrigin=url.origin;
- let frame=null,dialog=null,authenticated=false,ready=false,previewOverride=false,waiting=null,pending=null;
+ let frame=null,dialog=null,authenticated=slggParentAdmin,ready=false,previewOverride=false,waiting=null,pending=null;
  function sendPending(){if(!pending||!authenticated||!ready||!frame)return;frame.contentWindow.postMessage(pending,expectedOrigin);pending=null;}
  function open(row,copy=false){
   pending=rank?{type:'slgg-promotion-edit',rank,row:row||null,copy:!!copy}:row?{type:'slgg-deck-select',row}:null;
@@ -598,6 +602,7 @@ function createGuideDeckEditor(controls,list,fill,refresh,rank=null){
   return card;
  }
  function receive(e){
+  if(e.source===window.parent&&e.origin===location.origin&&e.data?.type==='slgg-parent-admin-state'){authenticated=e.data.authenticated===true;if(controls.isConnected)fill();return;}
   if(!controls.isConnected){window.removeEventListener('message',receive);return;}
   if(!rank&&window.parent!==window&&e.source===window.parent&&e.origin===location.origin&&e.data?.type==='slgg-deck-admin-open'){open();return;}
   if(!frame||e.source!==frame.contentWindow||e.origin!==expectedOrigin||!e.data||typeof e.data!=='object')return;
