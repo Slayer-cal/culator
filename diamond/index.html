@@ -4885,18 +4885,32 @@ const welcome=document.createElement('section');welcome.id='slggPlatformWelcome'
  const banner=document.createElement('section');banner.id='slggNewYear2027';banner.setAttribute('aria-label','2027 새해 인사');
  banner.innerHTML='<div class="ny-dust" aria-hidden="true"></div><div class="ny-kicker">✦ &nbsp; WELCOME 2027 &nbsp; ✦</div><div class="ny-first">어제보다 강하게,</div><div class="ny-main">내일은 더 높이.</div><div class="ny-line" aria-hidden="true"></div><div class="ny-note">당신의 모든 성장에, <strong>슬키지지.</strong></div>';
  const style=document.createElement('style');style.id='slggNewYear2027Style';style.textContent=`
- #slggNewYear2027{--ny-gold:#f1d9a8;--ny-soft:#dfd0b6;--ny-muted:#bdb3a1;--ny-edge:#68563a;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:100%;min-height:190px;margin:16px 0;padding:20px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid var(--ny-edge);border-radius:12px;background:radial-gradient(ellipse at 50% 0%,#3e3222,#1b1a18 50%,#111316 90%);line-height:1.45}
+ #slggNewYear2027{--ny-gold:#f1d9a8;--ny-soft:#dfd0b6;--ny-muted:#bdb3a1;--ny-edge:#68563a;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;width:100%;min-height:190px;margin:6px 0 0;padding:20px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid var(--ny-edge);border-radius:12px;background:radial-gradient(ellipse at 50% 0%,#73532d 0%,#35291d 35%,#161719 78%);line-height:1.45}
  #slggNewYear2027 .ny-kicker{font-size:10px;letter-spacing:3px;color:var(--ny-muted);margin-bottom:12px}
  #slggNewYear2027 .ny-first{font-size:clamp(17px,4vw,21px);color:var(--ny-soft);font-weight:400}
- #slggNewYear2027 .ny-main{font-size:clamp(24px,6vw,31px);color:var(--ny-gold);font-weight:650;letter-spacing:-.04em}
+ #slggNewYear2027 .ny-main{font-size:clamp(24px,6vw,31px);color:var(--ny-gold);font-weight:750;letter-spacing:-.04em;text-shadow:0 0 18px #e7b96766,0 2px 3px #0005}
  #slggNewYear2027 .ny-line{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--ny-edge),transparent);margin:12px 0}
  #slggNewYear2027 .ny-note{font-size:12px;color:var(--ny-muted)} #slggNewYear2027 .ny-note strong{color:var(--ny-gold)}
- #slggNewYear2027 .ny-dust{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:radial-gradient(circle,#d9bd82 1px,transparent 1.5px),radial-gradient(circle,#d9bd82 .6px,transparent 1px);background-size:67px 79px,103px 113px;animation:slggNyDrift2027 22s linear infinite}
+ #slggNewYear2027 .ny-dust{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:radial-gradient(circle,#d9bd82 1px,transparent 1.5px),radial-gradient(circle,#d9bd82 .6px,transparent 1px);background-size:67px 79px,103px 113px;animation:slggNyDrift2027 22s linear infinite}
  html[data-theme="light"] #slggNewYear2027{--ny-gold:#76501e;--ny-soft:#64513a;--ny-muted:#79694f;--ny-edge:#c7af80;background:radial-gradient(ellipse at 50% 0%,#f2e3c5,#fffaf0 65%,#f8f4eb)}
  @keyframes slggNyDrift2027{to{background-position:0 -79px,0 -113px}}
  @media(max-width:600px){#slggNewYear2027{min-height:160px;padding:14px 10px;margin:12px 0}#slggNewYear2027 .ny-kicker{margin-bottom:8px}#slggNewYear2027 .ny-line{margin:8px 0}}
  @media(prefers-reduced-motion:reduce){#slggNewYear2027 .ny-dust{animation:none}}
+
+ #calculatorMain[data-platform=ready][data-section=lobby]:has(#slggNewYear2027) #slggPlatformWelcome{padding-bottom:0!important;margin-bottom:0!important}
+ #calculatorMain[data-platform=ready][data-section=lobby]:has(#slggNewYear2027) #slggHomeGuideGroup{margin-top:0!important;padding-top:0!important}
+ #slggNewYear2027 .ny-fireworks{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+ #slggNewYear2027 .ny-burst{position:absolute;width:0;height:0;animation:slggNyBurst27 6s ease-out infinite;animation-delay:var(--delay);opacity:0}
+ #slggNewYear2027 .ny-ray{position:absolute;width:2px;height:18px;bottom:0;left:-1px;transform-origin:50% 100%;transform:rotate(var(--angle)) translateY(-32px);background:linear-gradient(to top,transparent,#e5b86b 60%,#fff0c4);border-radius:50%;filter:drop-shadow(0 0 3px #e8bb75)}
+ #slggNewYear2027 .ny-burst:after{content:'';position:absolute;inset:-35px;border-radius:50%;background:radial-gradient(circle,#e8bc7540,transparent 70%)}
+ @keyframes slggNyBurst27{0%,100%{opacity:0;transform:scale(.12)}8%{opacity:.9}30%{opacity:.55;transform:scale(1.35)}48%{opacity:0;transform:scale(1.65)}}
+ html[data-theme="light"] #slggNewYear2027 .ny-main{text-shadow:0 0 14px #d7a75c55}
+ html[data-theme="light"] #slggNewYear2027 .ny-ray{background:linear-gradient(to top,transparent,#a87932 60%,#d4a34e)}
+ @media(max-width:600px){#slggNewYear2027 .ny-fireworks{opacity:.65}#slggNewYear2027 .ny-ray{height:10px;transform:rotate(var(--angle)) translateY(-15px)}}
+ @media(prefers-reduced-motion:reduce){#slggNewYear2027 .ny-burst{animation:none;opacity:.22;transform:scale(.9)}}
  `;
+ const fireworks=document.createElement('div');fireworks.className='ny-fireworks';fireworks.setAttribute('aria-hidden','true');
+ for(const [x,y,delay] of [[12,30,0],[87,34,1.6],[23,76,3.1],[77,75,4.5]]){const burst=document.createElement('div');burst.className='ny-burst';burst.style.left=x+'%';burst.style.top=y+'%';burst.style.setProperty('--delay',delay+'s');for(let i=0;i<16;i++){const ray=document.createElement('i');ray.className='ny-ray';ray.style.setProperty('--angle',(i*22.5)+'deg');burst.append(ray)}fireworks.append(burst)}banner.prepend(fireworks);
  document.head.append(style);welcome.querySelector('.c-hero-actions').before(banner);
  const expire=()=>{if(Date.now()>=end){banner.remove();style.remove();document.removeEventListener('visibilitychange',expire);clearTimeout(timer)}};
  const timer=setTimeout(expire,Math.max(0,end-Date.now()));document.addEventListener('visibilitychange',expire);
